@@ -1,9 +1,12 @@
 ---
-// "Tu recuperación, paso a paso": en escritorio la imagen queda fija a la izquierda y cambia con
-// el paso activo (IntersectionObserver). En móvil cada paso lleva su imagen. Sin JS se ven todos.
+// "Tu recuperación, paso a paso" como curva del dolor: en escritorio los 4 pasos bajan en escalera
+// y una línea los une (el dolor baja de paso en paso) hasta quedarse plana al final. En móvil la
+// línea baja en vertical por la izquierda. La línea se calcula en JS a partir de las lentes y se
+// dibuja con el scroll donde hay CSS scroll-driven; sin JS se ven los pasos sin línea.
 import portrait from "../assets/claudia-imagen.jpg";
 import gym from "../assets/claudia-ejercicio-terapeutico.jpg";
 import RecoveryMedia, { type Media } from "./RecoveryMedia.astro";
+import BrandMark from "./BrandMark.astro";
 import { steps } from "../data/content";
 
 const media: Media[] = [
@@ -18,23 +21,20 @@ const media: Media[] = [
     <h2 id="rec-title" class="rec__title">Tu recuperación, paso a paso.</h2>
     <p class="rec__lead">No se trata solo de quitar el dolor hoy, sino de que no vuelva. Así trabajo con cada paciente.</p>
 
-    <div class="rec" data-recovery>
-      <div class="rec__stage" aria-hidden="true">
-        {media.map((m, i) => (
-          <div class:list={["rec__media", { "is-active": i === 0 }]} data-media={i}>
-            <RecoveryMedia media={m} sizes="(min-width: 900px) 420px, 100vw" />
-          </div>
-        ))}
-      </div>
+    <div class="rc" data-curve>
+      <svg class="rc__curve" aria-hidden="true"><path class="rc__line" pathLength="1" /></svg>
+      <p class="rc__legend rc__legend--start" aria-hidden="true">Más dolor</p>
+      <p class="rc__legend rc__legend--end" aria-hidden="true">Menos dolor</p>
 
-      <ol class="rec__steps">
+      <ol class="rc__steps">
         {steps.map((s, i) => (
-          <li class:list={["rec__step", { "is-active": i === 0 }]} data-step={i}>
-            <span class="rec__num" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
+          <li class:list={["rc__step", `rc__step--${i}`, { "rc__step--last": i === steps.length - 1 }]}>
+            <span class="rc__node" data-node><BrandMark class="rc__mark" /></span>
+            <span class="rc__num" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
             <h3>{s.title}</h3>
             <p>{s.text}</p>
-            <div class="rec__inline">
-              <RecoveryMedia media={media[i]} sizes="90vw" />
+            <div class:list={["rc__media", { "rc__media--photo": media[i].kind === "img" }]}>
+              <RecoveryMedia media={media[i]} sizes="(min-width: 900px) 270px, 90vw" />
             </div>
           </li>
         ))}
@@ -46,47 +46,97 @@ const media: Media[] = [
 <style>
   .rec__title { max-width: 18ch; }
   .rec__lead { margin-top: 1rem; max-width: 50ch; font-size: var(--step-1); color: var(--color-text-muted); }
-  .rec { margin-top: clamp(2.5rem, 5vw, 4rem); display: grid; gap: 3rem; }
-  .rec__stage { display: none; }
-  .rec__steps { display: grid; gap: 3.5rem; }
-  .rec__num { font-family: var(--font-display); font-size: var(--step-1); color: var(--color-accent-text); font-variant-numeric: tabular-nums; }
-  .rec__step h3 { margin-top: .4rem; font-size: clamp(1.75rem, 3.4vw, 2.6rem); letter-spacing: -0.03em; }
-  .rec__step p { margin-top: .9rem; max-width: 44ch; font-size: var(--step-1); line-height: 1.5; color: var(--color-text-muted); }
-  .rec__inline { margin-top: 1.5rem; aspect-ratio: 4 / 3; border-radius: var(--radius-lg); overflow: hidden; background: var(--color-surface-2); }
-  .rec__inline:has(:global(.rm__card)) { aspect-ratio: auto; }
-  .rec__stage :global(.rm__card) { padding-top: clamp(5rem, 24%, 8rem); }
 
+  .rc { position: relative; margin-top: clamp(2.5rem, 5vw, 4rem); }
+  .rc__curve { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+  .rc__line { fill: none; stroke: var(--color-accent-text); stroke-width: 2; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 0; }
+  .rc__legend { display: none; }
+
+  .rc__steps { display: grid; gap: 3.5rem; }
+  .rc__step { position: relative; padding-left: 3.75rem; }
+  .rc__node {
+    position: absolute; left: 0; top: -.2rem; display: grid; place-items: center;
+    width: 2.75rem; height: 2rem; border-radius: 50%; background: var(--color-surface);
+  }
+  :global(.rc__mark) { width: 2.4rem; color: var(--color-accent-text); }
+  .rc__step--last .rc__node { width: 3.75rem; height: 2.6rem; left: -.5rem; top: -.5rem; }
+  .rc__step--last :global(.rc__mark) { width: 3.4rem; }
+
+  .rc__num { font-family: var(--font-display); font-size: var(--step-0); color: var(--color-accent-text); font-variant-numeric: tabular-nums; }
+  .rc__step h3 { margin-top: .2rem; font-size: clamp(1.6rem, 2.6vw, 2.1rem); letter-spacing: -0.03em; line-height: 1.1; text-wrap: balance; }
+  .rc__step p { margin-top: .75rem; max-width: 44ch; font-size: var(--step-0); line-height: 1.55; color: var(--color-text-muted); }
+  .rc__media { margin-top: 1.5rem; border-radius: var(--radius-lg); overflow: hidden; }
+  .rc__media :global(.rm__card) { border-radius: var(--radius-lg); }
+  /* Fotos en arco de medio punto, como el resto de la web. */
+  .rc__media--photo { aspect-ratio: 4 / 5; max-width: 22rem; border-radius: 999px 999px var(--radius-lg) var(--radius-lg); background: var(--color-surface-2); box-shadow: var(--shadow-lg); }
 
   @media (min-width: 900px) {
-    .rec { grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: clamp(3rem, 6vw, 6rem); align-items: start; }
-    .rec__stage {
-      display: block; position: sticky; top: 7rem; aspect-ratio: 4 / 5;
-      border-radius: 999px 999px var(--radius-lg) var(--radius-lg); overflow: hidden;
-      background: var(--color-surface-2); box-shadow: var(--shadow-lg);
+    /* Escalera: cada paso baja un poco menos que el anterior (el dolor cae rápido y luego se estabiliza). */
+    .rc { padding-top: 2.5rem; }
+    .rc__steps { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(1.5rem, 2.5vw, 2.5rem); align-items: start; }
+    .rc__step { padding-left: 0; padding-top: 3.5rem; }
+    .rc__step--1 { margin-top: 6rem; }
+    .rc__step--2 { margin-top: 9.5rem; }
+    .rc__step--3 { margin-top: 11.5rem; }
+    .rc__node { top: 0; left: -.15rem; }
+    .rc__step--last .rc__node { top: -.3rem; left: -.65rem; }
+    .rc__step p { font-size: var(--step--1); }
+    /* Columnas estrechas: tarjetas compactas (solo el nombre de cada técnica, plan en letra menor). */
+    .rc__media :global(.rm__card) { padding: 1.5rem 1.25rem; }
+    .rc__media :global(.rm__title) { font-size: var(--step-1); }
+    .rc__media :global(.rm__desc) { display: none; }
+    .rc__media :global(.rm__tech) { gap: .65rem; }
+    .rc__media :global(.rm__tech li) { align-items: center; }
+    .rc__media :global(.rm__mark) { margin-top: 0; width: 1.6rem; }
+    .rc__media :global(.rm__plan li) { font-size: var(--step--1); }
+    .rc__legend {
+      display: block; position: absolute; font-size: var(--step--1); color: var(--color-text-muted);
     }
-    .rec__media { position: absolute; inset: 0; opacity: 0; transform: scale(1.04); transition: opacity .6s var(--ease-out), transform 1.2s var(--ease-out); }
-    .rec__media.is-active { opacity: 1; transform: none; }
-    .rec__inline { display: none; }
-    .rec__steps { gap: 0; }
-    .rec__step { min-height: 62vh; display: flex; flex-direction: column; justify-content: center; opacity: .38; transition: opacity .5s var(--ease-out); }
-    .rec__step.is-active { opacity: 1; }
-    :global(html:not(.js)) .rec__step { opacity: 1; }
+    .rc__legend--start { top: 0; left: 0; }
+    /* bajo la meseta final: 11.5rem de escalón + 2.5rem de padding + la lente */
+    .rc__legend--end { top: calc(2.5rem + 11.5rem + 2.4rem); right: 0; }
   }
+
+  /* La línea se dibuja con el scroll (Chrome/Edge); en el resto queda dibujada desde el principio. */
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .rc { view-timeline: --rc block; }
+      .rc__line { animation: rc-draw linear both; }
+      /* Regla aparte: si el minificador junta timeline y animation en un atajo, el navegador lo descarta. */
+      .rc .rc__line { animation-timeline: --rc; animation-range: entry 10% cover 55%; }
+    }
+  }
+  @keyframes rc-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
 </style>
 
 <script>
-  const root = document.querySelector<HTMLElement>("[data-recovery]");
-  if (root && "IntersectionObserver" in window) {
-    const steps = [...root.querySelectorAll<HTMLElement>("[data-step]")];
-    const media = [...root.querySelectorAll<HTMLElement>("[data-media]")];
-    const io = new IntersectionObserver((entries) => {
-      for (const e of entries) {
-        if (!e.isIntersecting) continue;
-        const i = Number((e.target as HTMLElement).dataset.step);
-        steps.forEach((s, j) => s.classList.toggle("is-active", j === i));
-        media.forEach((m, j) => m.classList.toggle("is-active", j === i));
+  // Traza la curva por el centro de cada lente. offsetLeft/Top ignoran el transform de la animación
+  // de aparición, así la línea no se descoloca mientras los pasos entran.
+  const root = document.querySelector<HTMLElement>("[data-curve]");
+  if (root) {
+    const svg = root.querySelector("svg")!;
+    const path = root.querySelector("path")!;
+    const nodes = [...root.querySelectorAll<HTMLElement>("[data-node]")];
+    const wide = matchMedia("(min-width: 900px)");
+    const centre = (el: HTMLElement): [number, number] => {
+      let x = el.offsetWidth / 2, y = el.offsetHeight / 2;
+      for (let n: HTMLElement | null = el; n && n !== root; n = n.offsetParent as HTMLElement | null) { x += n.offsetLeft; y += n.offsetTop; }
+      return [x, y];
+    };
+    const draw = () => {
+      const pts = nodes.map(centre);
+      if (wide.matches) pts.push([root.offsetWidth, pts[pts.length - 1][1]]); // meseta final
+      let d = `M${pts[0][0]},${pts[0][1]}`;
+      for (let i = 1; i < pts.length; i++) {
+        const [x0, y0] = pts[i - 1], [x1, y1] = pts[i];
+        if (!wide.matches) { d += ` C${x0},${(y0 + y1) / 2} ${x1},${(y0 + y1) / 2} ${x1},${y1}`; continue; }
+        // Escalón: plano sobre la cabecera del paso (por encima del texto) y bajada suave en el hueco.
+        const xs = Math.max(x0, x1 - 96), dx = x1 - xs;
+        d += ` L${xs},${y0} C${xs + dx * 0.55},${y0} ${xs + dx * 0.45},${y1} ${x1},${y1}`;
       }
-    }, { rootMargin: "-45% 0px -45% 0px" });
-    steps.forEach((s) => io.observe(s));
+      svg.setAttribute("viewBox", `0 0 ${root.offsetWidth} ${root.offsetHeight}`);
+      path.setAttribute("d", d);
+    };
+    new ResizeObserver(draw).observe(root);
   }
 </script>

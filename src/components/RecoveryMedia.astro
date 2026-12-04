@@ -21,7 +21,7 @@ const techniques = specialties.filter((s) => s.id !== "cronico");
     <p class="rm__title">Antes de empezar, te explico qué voy a hacer</p>
     <ul class="rm__tech">
       {techniques.map((t) => (
-        <li><BrandMark class="rm__mark" /><span><strong>{t.name}</strong>{" "}{t.what.split(/[:.]/)[0]}.</span></li>
+        <li><BrandMark class="rm__mark" /><span><strong>{t.name}</strong><span class="rm__desc">{" "}{t.what.split(/[:.]/)[0]}.</span></span></li>
       ))}
     </ul>
   </div>

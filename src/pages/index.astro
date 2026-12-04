@@ -107,7 +107,8 @@ const jsonLd = [
   }
   @supports (animation-timeline: view()) {
     @media (prefers-reduced-motion: no-preference) {
-      .arc-top::before { animation: arc-flatten linear both; animation-timeline: view(); animation-range: entry 0% entry 100%; }
+      .arc-top::before { animation: arc-flatten linear both; }
+      section.arc-top::before { animation-timeline: view(); animation-range: entry 0% entry 100%; }
     }
   }
   @keyframes arc-flatten { from { transform: scaleY(1); } to { transform: scaleY(0.25); } }
@@ -126,11 +127,12 @@ const jsonLd = [
 </style>
 
 <script>
-  // Bloques que aparecen al hacer scroll. El hero ya tiene su propia entrada; los pasos del método
-  // (escritorio) y los paneles de modalidades tienen sus propias transiciones y no se tocan.
+  // Bloques que aparecen al hacer scroll, con cascada entre hermanos. El hero ya tiene su propia entrada;
+  // los paneles de modalidades tienen sus propias transiciones y no se tocan.
   const groups = [
     "main section:not(.hero) h2",
     ".bm__lead, .rec__lead",
+    ".rc__step",
     ".esp__item", ".esp__also",
     ".bm__figure", ".bm__chips > li", ".bm__panel",
     ".mod__tabs",
@@ -139,13 +141,10 @@ const jsonLd = [
     "#preguntas details",
     ".contact__grid > div > *", ".contact__side",
   ];
-  const desktop = matchMedia("(min-width: 900px)").matches;
   for (const sel of groups) document.querySelectorAll<HTMLElement>(sel).forEach((el) => {
     if (el.tagName !== "SCRIPT" && el.tagName !== "STYLE") el.classList.add("reveal");
   });
   document.querySelector(".about__photo")?.classList.add("reveal--side");
-  // En escritorio entra el marco fijo del método; en móvil (donde ese marco no existe) entran los pasos.
-  document.querySelectorAll(desktop ? ".rec__stage" : ".rec__step").forEach((el) => el.classList.add("reveal"));
 
   // Cascada: cada .reveal recibe su posición entre los hermanos .reveal de su mismo padre.
   const els = [...document.querySelectorAll<HTMLElement>(".reveal")];
