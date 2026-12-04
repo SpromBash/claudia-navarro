@@ -38,17 +38,17 @@ export const alsoTreat = [
   "Contracturas",
 ];
 
-/** Zonas del mapa corporal "¿Dónde te duele?". x/y en % sobre la silueta (viewBox 200×440). */
+/** Zonas del mapa corporal "¿Dónde te duele?". x/y en % sobre la silueta (viewBox 200×440, brazos abiertos 9°). */
 export const zones: { id: string; label: string; x: number; y: number; behind: string; how: string; uses: SpecialtyId[] }[] = [
-  { id: "mandibula", label: "Mandíbula", x: 50, y: 13.2, behind: "Bruxismo, chasquidos al abrir la boca, tensión que sube a la cabeza.", how: "Terapia manual de la articulación y de los músculos de la masticación, y ejercicios de control para casa.", uses: ["manual", "ejercicio"] },
-  { id: "cervical", label: "Cuello", x: 50, y: 17, behind: "Contracturas, rigidez al girar la cabeza, dolor que baja al brazo.", how: "Terapia manual para recuperar movilidad y, si hay puntos gatillo, electropunción. Luego, ejercicios de postura y fuerza.", uses: ["manual", "invasiva", "ejercicio"] },
-  { id: "hombro", label: "Hombro", x: 34, y: 22.5, behind: "Tendinopatías, hombro rígido, dolor al levantar el brazo.", how: "Movilización manual, electropunción en el tendón o el músculo implicado y ejercicio progresivo para recuperar fuerza.", uses: ["manual", "invasiva", "ejercicio"] },
-  { id: "dorsal", label: "Espalda alta", x: 50, y: 27.5, behind: "Tensión entre los omoplatos, dolor al respirar hondo, horas de ordenador.", how: "Terapia manual de la columna y las costillas, y ejercicios para que la postura no vuelva a cargarte.", uses: ["manual", "ejercicio"] },
-  { id: "codo", label: "Codo y muñeca", x: 23.6, y: 45, behind: "Epicondilitis, sobrecarga por trabajo manual o deporte.", how: "Electropunción en la zona sobrecargada, terapia manual y ejercicio para que el tendón aguante la carga.", uses: ["invasiva", "manual", "ejercicio"] },
-  { id: "lumbar", label: "Lumbar", x: 50, y: 42.5, behind: "Lumbalgia, ciática, dolor que dura meses o vuelve cada poco.", how: "Valoración a fondo, terapia manual, electropunción si hace falta y un plan de ejercicio para que no vuelva.", uses: ["cronico", "manual", "invasiva", "ejercicio"] },
-  { id: "cadera", label: "Cadera", x: 38.5, y: 53, behind: "Dolor al caminar o al subir escaleras, rigidez por la mañana.", how: "Movilización manual de la articulación y fortalecimiento de glúteos y piernas en el gimnasio.", uses: ["manual", "ejercicio"] },
-  { id: "rodilla", label: "Rodilla", x: 42, y: 73, behind: "Lesiones, postoperatorio, dolor al bajar escaleras.", how: "Ejercicio terapéutico progresivo, terapia manual y electropunción en los tejidos que dan dolor.", uses: ["ejercicio", "manual", "invasiva"] },
-  { id: "tobillo", label: "Tobillo y pie", x: 44.5, y: 92, behind: "Esguinces que no terminan de curar, fascitis plantar.", how: "Terapia manual, electropunción en la fascia o el músculo y ejercicios de equilibrio y fuerza.", uses: ["manual", "invasiva", "ejercicio"] },
+  { id: "mandibula", label: "Mandíbula", x: 56, y: 12.2, behind: "Bruxismo, chasquidos al abrir la boca, tensión que sube a la cabeza.", how: "Terapia manual de la articulación y de los músculos de la masticación, y ejercicios de control para casa.", uses: ["manual", "ejercicio"] },
+  { id: "cervical", label: "Cuello", x: 50, y: 15.9, behind: "Contracturas, rigidez al girar la cabeza, dolor que baja al brazo.", how: "Terapia manual para recuperar movilidad y, si hay puntos gatillo, electropunción. Luego, ejercicios de postura y fuerza.", uses: ["manual", "invasiva", "ejercicio"] },
+  { id: "hombro", label: "Hombro", x: 31, y: 21.6, behind: "Tendinopatías, hombro rígido, dolor al levantar el brazo.", how: "Movilización manual, electropunción en el tendón o el músculo implicado y ejercicio progresivo para recuperar fuerza.", uses: ["manual", "invasiva", "ejercicio"] },
+  { id: "dorsal", label: "Espalda alta", x: 50, y: 28, behind: "Tensión entre los omoplatos, dolor al respirar hondo, horas de ordenador.", how: "Terapia manual de la columna y las costillas, y ejercicios para que la postura no vuelva a cargarte.", uses: ["manual", "ejercicio"] },
+  { id: "codo", label: "Codo y muñeca", x: 17.4, y: 40.8, behind: "Epicondilitis, sobrecarga por trabajo manual o deporte.", how: "Electropunción en la zona sobrecargada, terapia manual y ejercicio para que el tendón aguante la carga.", uses: ["invasiva", "manual", "ejercicio"] },
+  { id: "lumbar", label: "Lumbar", x: 50, y: 44, behind: "Lumbalgia, ciática, dolor que dura meses o vuelve cada poco.", how: "Valoración a fondo, terapia manual, electropunción si hace falta y un plan de ejercicio para que no vuelva.", uses: ["cronico", "manual", "invasiva", "ejercicio"] },
+  { id: "cadera", label: "Cadera", x: 35.5, y: 52, behind: "Dolor al caminar o al subir escaleras, rigidez por la mañana.", how: "Movilización manual de la articulación y fortalecimiento de glúteos y piernas en el gimnasio.", uses: ["manual", "ejercicio"] },
+  { id: "rodilla", label: "Rodilla", x: 42.3, y: 73, behind: "Lesiones, postoperatorio, dolor al bajar escaleras.", how: "Ejercicio terapéutico progresivo, terapia manual y electropunción en los tejidos que dan dolor.", uses: ["ejercicio", "manual", "invasiva"] },
+  { id: "tobillo", label: "Tobillo y pie", x: 44, y: 91.4, behind: "Esguinces que no terminan de curar, fascitis plantar.", how: "Terapia manual, electropunción en la fascia o el músculo y ejercicios de equilibrio y fuerza.", uses: ["manual", "invasiva", "ejercicio"] },
 ];
 
 export const steps = [
