@@ -2,8 +2,11 @@
 import { Image } from "astro:assets";
 import portrait from "../assets/claudia-imagen.jpg";
 import { clinic } from "../site";
+import BrandMark from "./BrandMark.astro";
 ---
-<section id="sobre-mi" class="section" aria-labelledby="about-title">
+<section id="sobre-mi" class="section about-sec" aria-labelledby="about-title">
+  <!-- Modalidades y Sobre mí comparten fondo crema: el separador marca dónde empieza este bloque. -->
+  <div class="container-page about__sep" aria-hidden="true"><BrandMark class="about__sep-mark" /></div>
   <div class="container-page about">
     <div class="about__photo reveal">
       <Image src={portrait} alt="Claudia Navarro sonriendo en su consulta, delante del cartel circular con su logo" widths={[400, 640]} sizes="(min-width: 900px) 400px, 80vw" class="about__img" />
@@ -23,6 +26,10 @@ import { clinic } from "../site";
 </section>
 
 <style>
+  .about-sec { position: relative; }
+  .about__sep { position: absolute; inset-inline: 0; top: 0; translate: 0 -50%; display: flex; align-items: center; gap: 1.25rem; }
+  .about__sep::before, .about__sep::after { content: ""; flex: 1; height: 1px; background: var(--color-border); }
+  :global(.about__sep-mark) { width: 2.6rem; flex-shrink: 0; color: var(--color-accent-text); }
   .about { display: grid; gap: clamp(2.5rem, 5vw, 5rem); align-items: center; }
   @media (min-width: 900px) { .about { grid-template-columns: 0.8fr 1.2fr; } }
   .about__photo { justify-self: center; width: min(100%, 25rem); aspect-ratio: 4 / 5.4; border-radius: 50%; overflow: hidden; background: var(--color-surface-2); box-shadow: var(--shadow-lg); }
