@@ -1,52 +1,265 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-04T00:00:00Z",
+  "generatedAt": "2026-12-04T09:32:40.422Z",
   "title": "Design System: Claudia Navarro · Fisioterapeuta",
   "extensions": {
     "colorMeta": {
-      "crema-lino": { "role": "neutral", "displayName": "Crema de lino", "canonical": "oklch(0.978 0.010 70)", "tonalRamp": ["oklch(0.20 0.010 70)", "oklch(0.32 0.012 70)", "oklch(0.45 0.014 70)", "oklch(0.58 0.014 70)", "oklch(0.70 0.013 70)", "oklch(0.82 0.012 70)", "oklch(0.91 0.011 70)", "oklch(0.978 0.010 70)"] },
-      "melocoton-suave": { "role": "neutral", "displayName": "Melocotón suave", "canonical": "oklch(0.952 0.024 55)", "tonalRamp": ["oklch(0.20 0.015 55)", "oklch(0.32 0.020 55)", "oklch(0.45 0.026 55)", "oklch(0.58 0.030 55)", "oklch(0.70 0.030 55)", "oklch(0.82 0.028 55)", "oklch(0.90 0.026 55)", "oklch(0.952 0.024 55)"] },
-      "melocoton-uniforme": { "role": "neutral", "displayName": "Melocotón uniforme", "canonical": "oklch(0.918 0.038 45)", "tonalRamp": ["oklch(0.20 0.020 45)", "oklch(0.32 0.030 45)", "oklch(0.45 0.040 45)", "oklch(0.58 0.046 45)", "oklch(0.70 0.046 45)", "oklch(0.82 0.042 45)", "oklch(0.918 0.038 45)", "oklch(0.96 0.020 45)"] },
-      "negro-azulado": { "role": "neutral", "displayName": "Negro azulado", "canonical": "oklch(0.27 0.022 280)", "tonalRamp": ["oklch(0.15 0.015 280)", "oklch(0.27 0.022 280)", "oklch(0.38 0.024 280)", "oklch(0.50 0.024 280)", "oklch(0.62 0.022 280)", "oklch(0.74 0.018 280)", "oklch(0.85 0.012 280)", "oklch(0.95 0.006 280)"] },
-      "pizarra-muted": { "role": "neutral", "displayName": "Pizarra", "canonical": "oklch(0.45 0.022 280)", "tonalRamp": ["oklch(0.15 0.015 280)", "oklch(0.27 0.020 280)", "oklch(0.45 0.022 280)", "oklch(0.55 0.022 280)", "oklch(0.65 0.020 280)", "oklch(0.75 0.016 280)", "oklch(0.85 0.010 280)", "oklch(0.95 0.005 280)"] },
-      "hilo-borde": { "role": "neutral", "displayName": "Hilo", "canonical": "oklch(0.27 0.025 280 / 0.14)" },
-      "coral-logo": { "role": "primary", "displayName": "Coral del logo", "canonical": "oklch(0.70 0.100 25)", "tonalRamp": ["oklch(0.20 0.040 25)", "oklch(0.32 0.070 25)", "oklch(0.45 0.100 26)", "oklch(0.58 0.110 25)", "oklch(0.70 0.100 25)", "oklch(0.80 0.070 25)", "oklch(0.89 0.040 25)", "oklch(0.95 0.018 25)"] },
-      "coral-tinta": { "role": "primary", "displayName": "Coral tinta", "canonical": "oklch(0.50 0.115 28)", "tonalRamp": ["oklch(0.20 0.045 28)", "oklch(0.32 0.080 28)", "oklch(0.50 0.115 28)", "oklch(0.60 0.110 28)", "oklch(0.70 0.090 28)", "oklch(0.80 0.065 28)", "oklch(0.89 0.035 28)", "oklch(0.95 0.015 28)"] },
-      "tinta-sobre-coral": { "role": "neutral", "displayName": "Tinta sobre coral", "canonical": "oklch(0.24 0.022 280)" },
-      "banda-uniforme": { "role": "neutral", "displayName": "Banda uniforme (tema dark)", "canonical": "oklch(0.255 0.022 280)" },
-      "banda-superficie": { "role": "neutral", "displayName": "Superficie de la banda", "canonical": "oklch(0.295 0.024 280)" },
-      "banda-texto": { "role": "neutral", "displayName": "Texto crema de la banda", "canonical": "oklch(0.965 0.012 70)" },
-      "banda-coral": { "role": "primary", "displayName": "Coral sobre uniforme", "canonical": "oklch(0.74 0.100 27)" }
+      "crema-lino": {
+        "role": "neutral",
+        "displayName": "Crema de lino",
+        "canonical": "oklch(0.978 0.010 70)",
+        "tonalRamp": [
+          "oklch(0.20 0.010 70)",
+          "oklch(0.32 0.012 70)",
+          "oklch(0.45 0.014 70)",
+          "oklch(0.58 0.014 70)",
+          "oklch(0.70 0.013 70)",
+          "oklch(0.82 0.012 70)",
+          "oklch(0.91 0.011 70)",
+          "oklch(0.978 0.010 70)"
+        ]
+      },
+      "melocoton-suave": {
+        "role": "neutral",
+        "displayName": "Melocotón suave",
+        "canonical": "oklch(0.952 0.024 55)",
+        "tonalRamp": [
+          "oklch(0.20 0.015 55)",
+          "oklch(0.32 0.020 55)",
+          "oklch(0.45 0.026 55)",
+          "oklch(0.58 0.030 55)",
+          "oklch(0.70 0.030 55)",
+          "oklch(0.82 0.028 55)",
+          "oklch(0.90 0.026 55)",
+          "oklch(0.952 0.024 55)"
+        ]
+      },
+      "melocoton-uniforme": {
+        "role": "neutral",
+        "displayName": "Melocotón uniforme",
+        "canonical": "oklch(0.918 0.038 45)",
+        "tonalRamp": [
+          "oklch(0.20 0.020 45)",
+          "oklch(0.32 0.030 45)",
+          "oklch(0.45 0.040 45)",
+          "oklch(0.58 0.046 45)",
+          "oklch(0.70 0.046 45)",
+          "oklch(0.82 0.042 45)",
+          "oklch(0.918 0.038 45)",
+          "oklch(0.96 0.020 45)"
+        ]
+      },
+      "negro-azulado": {
+        "role": "neutral",
+        "displayName": "Negro azulado",
+        "canonical": "oklch(0.27 0.022 280)",
+        "tonalRamp": [
+          "oklch(0.15 0.015 280)",
+          "oklch(0.27 0.022 280)",
+          "oklch(0.38 0.024 280)",
+          "oklch(0.50 0.024 280)",
+          "oklch(0.62 0.022 280)",
+          "oklch(0.74 0.018 280)",
+          "oklch(0.85 0.012 280)",
+          "oklch(0.95 0.006 280)"
+        ]
+      },
+      "pizarra-muted": {
+        "role": "neutral",
+        "displayName": "Pizarra",
+        "canonical": "oklch(0.45 0.022 280)",
+        "tonalRamp": [
+          "oklch(0.15 0.015 280)",
+          "oklch(0.27 0.020 280)",
+          "oklch(0.45 0.022 280)",
+          "oklch(0.55 0.022 280)",
+          "oklch(0.65 0.020 280)",
+          "oklch(0.75 0.016 280)",
+          "oklch(0.85 0.010 280)",
+          "oklch(0.95 0.005 280)"
+        ]
+      },
+      "hilo-borde": {
+        "role": "neutral",
+        "displayName": "Hilo",
+        "canonical": "oklch(0.27 0.025 280 / 0.14)"
+      },
+      "coral-logo": {
+        "role": "primary",
+        "displayName": "Coral del logo",
+        "canonical": "oklch(0.70 0.100 25)",
+        "tonalRamp": [
+          "oklch(0.20 0.040 25)",
+          "oklch(0.32 0.070 25)",
+          "oklch(0.45 0.100 26)",
+          "oklch(0.58 0.110 25)",
+          "oklch(0.70 0.100 25)",
+          "oklch(0.80 0.070 25)",
+          "oklch(0.89 0.040 25)",
+          "oklch(0.95 0.018 25)"
+        ]
+      },
+      "coral-tinta": {
+        "role": "primary",
+        "displayName": "Coral tinta",
+        "canonical": "oklch(0.50 0.115 28)",
+        "tonalRamp": [
+          "oklch(0.20 0.045 28)",
+          "oklch(0.32 0.080 28)",
+          "oklch(0.50 0.115 28)",
+          "oklch(0.60 0.110 28)",
+          "oklch(0.70 0.090 28)",
+          "oklch(0.80 0.065 28)",
+          "oklch(0.89 0.035 28)",
+          "oklch(0.95 0.015 28)"
+        ]
+      },
+      "tinta-sobre-coral": {
+        "role": "neutral",
+        "displayName": "Tinta sobre coral",
+        "canonical": "oklch(0.24 0.022 280)"
+      },
+      "banda-uniforme": {
+        "role": "neutral",
+        "displayName": "Banda uniforme (tema dark)",
+        "canonical": "oklch(0.255 0.022 280)"
+      },
+      "banda-superficie": {
+        "role": "neutral",
+        "displayName": "Superficie de la banda",
+        "canonical": "oklch(0.295 0.024 280)"
+      },
+      "banda-texto": {
+        "role": "neutral",
+        "displayName": "Texto crema de la banda",
+        "canonical": "oklch(0.965 0.012 70)"
+      },
+      "banda-coral": {
+        "role": "primary",
+        "displayName": "Coral sobre uniforme",
+        "canonical": "oklch(0.74 0.100 27)"
+      }
     },
     "typographyMeta": {
-      "display": { "displayName": "Display", "purpose": "Titular del hero y del cierre de contacto." },
-      "headline": { "displayName": "Headline", "purpose": "Un h2 por sección, 14–22ch." },
-      "title": { "displayName": "Title", "purpose": "Especialidad, paso del método, zona del cuerpo." },
-      "lead": { "displayName": "Lead", "purpose": "Entradillas y textos de paso en pizarra." },
-      "body": { "displayName": "Body", "purpose": "Texto corrido, 19 px, medida 62ch." },
-      "label": { "displayName": "Label", "purpose": "Chips, etiquetas, navegación, pies." },
-      "figure": { "displayName": "Figure", "purpose": "Precios con cifras tabulares en Outfit." }
+      "display": {
+        "displayName": "Display",
+        "purpose": "Titular del hero y del cierre de contacto."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Un h2 por sección, 14–22ch."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Especialidad, paso del método, zona del cuerpo."
+      },
+      "lead": {
+        "displayName": "Lead",
+        "purpose": "Entradillas y textos de paso en pizarra."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Texto corrido, 19 px, medida 62ch."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Chips, etiquetas, navegación, pies."
+      },
+      "figure": {
+        "displayName": "Figure",
+        "purpose": "Precios con cifras tabulares en Outfit."
+      }
     },
     "shadows": [
-      { "name": "shadow-sm", "value": "0 1px 2px oklch(0.27 0.022 280 / 0.05)", "purpose": "Tarjetas de opinión sobre melocotón." },
-      { "name": "shadow-md", "value": "0 8px 24px oklch(0.45 0.06 40 / 0.08)", "purpose": "Objetos: sello giratorio, panel de zona." },
-      { "name": "shadow-lg", "value": "0 24px 48px oklch(0.45 0.06 40 / 0.12)", "purpose": "Fotos enmarcadas, escenario del método, menú móvil." }
+      {
+        "name": "shadow-sm",
+        "value": "0 1px 2px oklch(0.27 0.022 280 / 0.05)",
+        "purpose": "Tarjetas de opinión sobre melocotón."
+      },
+      {
+        "name": "shadow-md",
+        "value": "0 8px 24px oklch(0.45 0.06 40 / 0.08)",
+        "purpose": "Objetos: sello giratorio, panel de zona."
+      },
+      {
+        "name": "shadow-lg",
+        "value": "0 24px 48px oklch(0.45 0.06 40 / 0.12)",
+        "purpose": "Fotos enmarcadas, escenario del método, menú móvil."
+      }
     ],
     "motion": [
-      { "name": "ease-out", "value": "cubic-bezier(.22,1,.36,1)", "purpose": "Curva por defecto: suave, sin rebote." },
-      { "name": "ease-in-out", "value": "cubic-bezier(.65,0,.35,1)", "purpose": "Respiración del anillo activo." },
-      { "name": "duration-fast", "value": "140ms", "purpose": "Color, borde y brillo en hover." },
-      { "name": "duration-base", "value": "260ms", "purpose": "Desplazamientos, pulgar del selector, giro de marcas." },
-      { "name": "draw", "value": "1.1–1.6s ease-out, stroke-dashoffset 1→0", "purpose": "Dibujo de trazo de la elipse en la entrada." },
-      { "name": "reveal", "value": "0.8s ease-out, translateY(18px) + blur(5px) → 0", "purpose": "Aparición de bloques clave al entrar en pantalla." },
-      { "name": "marquee", "value": "48s linear infinite", "purpose": "Marquesina de técnicas." },
-      { "name": "seal-spin", "value": "24s linear infinite", "purpose": "Sello giratorio." }
+      {
+        "name": "ease-out",
+        "value": "cubic-bezier(.22,1,.36,1)",
+        "purpose": "Curva por defecto: suave, sin rebote."
+      },
+      {
+        "name": "ease-in-out",
+        "value": "cubic-bezier(.65,0,.35,1)",
+        "purpose": "Respiración del anillo activo."
+      },
+      {
+        "name": "duration-fast",
+        "value": "140ms",
+        "purpose": "Color, borde y brillo en hover."
+      },
+      {
+        "name": "duration-base",
+        "value": "260ms",
+        "purpose": "Desplazamientos, pulgar del selector, giro de marcas."
+      },
+      {
+        "name": "draw",
+        "value": "1.1–1.6s ease-out, stroke-dashoffset 1→0",
+        "purpose": "Dibujo de trazo de la elipse en la entrada."
+      },
+      {
+        "name": "reveal",
+        "value": "0.8s ease-out, translateY(18px) + blur(5px) → 0",
+        "purpose": "Aparición de bloques clave al entrar en pantalla."
+      },
+      {
+        "name": "marquee",
+        "value": "48s linear infinite",
+        "purpose": "Marquesina de técnicas."
+      },
+      {
+        "name": "seal-spin",
+        "value": "24s linear infinite",
+        "purpose": "Sello giratorio."
+      },
+      {
+        "name": "curve-draw",
+        "value": "scroll-driven (view-timeline --rc, entry 10% → cover 55%), stroke-dashoffset 1→0",
+        "purpose": "Curva del dolor del método: la línea en coral tinta une las lentes de los 4 pasos en escalera."
+      },
+      {
+        "name": "arc-flatten",
+        "value": "scroll-driven (view(), entry), scaleY 1→0.25",
+        "purpose": "Borde curvo superior de los campos melocotón que se aplana al entrar."
+      }
     ],
     "breakpoints": [
-      { "name": "mobile-max", "value": "520px" },
-      { "name": "sm", "value": "640px" },
-      { "name": "md", "value": "768px" },
-      { "name": "two-col", "value": "900px" }
+      {
+        "name": "mobile-max",
+        "value": "520px"
+      },
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "md",
+        "value": "768px"
+      },
+      {
+        "name": "two-col",
+        "value": "900px"
+      },
+      {
+        "name": "nav-desktop",
+        "value": "1280px"
+      }
     ]
   },
   "components": [
@@ -127,12 +340,36 @@
       "Una sola banda oscura (el tema dark) para el cierre de contacto."
     ],
     "rules": [
-      { "name": "The Coral Is Action Rule", "body": "El coral solo aparece en la llamada a la acción y en el grafismo de la elipse. Un texto, un fondo o un borde decorativo en coral rompe la jerarquía del CTA.", "section": "colors" },
-      { "name": "The Ink Pressed Rule", "body": "El estado seleccionado es siempre negro azulado con texto crema: chip de zona pulsado, pestaña activa del selector, hover del botón secundario y de las flechas del carrusel.", "section": "colors" },
-      { "name": "The Digits In Outfit Rule", "body": "Los dígitos se componen siempre en Outfit (familia \"Cifras\"): el cero tachado de Atkinson parece texto tachado en horarios y precios.", "section": "typography" },
-      { "name": "The Big And Airy Rule", "body": "Los titulares no pasan de peso 500 ni se ponen en mayúsculas; la jerarquía sale del tamaño y del aire, no del grosor.", "section": "typography" },
-      { "name": "The Warm Shadow Rule", "body": "Las sombras se tiñen de melocotón (hue 40) y son difusas. Nada de sombras grises, duras o desplazadas.", "section": "elevation" },
-      { "name": "The Two Arc Rule", "body": "La elipse de dos arcos del logo es el único grafismo: marco, viñeta, separador, sello e indicador. No se añaden iconos ilustrativos ni formas decorativas ajenas a ella.", "section": "shapes" }
+      {
+        "name": "The Coral Is Action Rule",
+        "body": "El coral solo aparece en la llamada a la acción y en el grafismo de la elipse. Un texto, un fondo o un borde decorativo en coral rompe la jerarquía del CTA.",
+        "section": "colors"
+      },
+      {
+        "name": "The Ink Pressed Rule",
+        "body": "El estado seleccionado es siempre negro azulado con texto crema: chip de zona pulsado, pestaña activa del selector, hover del botón secundario y de las flechas del carrusel.",
+        "section": "colors"
+      },
+      {
+        "name": "The Digits In Outfit Rule",
+        "body": "Los dígitos se componen siempre en Outfit (familia \"Cifras\"): el cero tachado de Atkinson parece texto tachado en horarios y precios.",
+        "section": "typography"
+      },
+      {
+        "name": "The Big And Airy Rule",
+        "body": "Los titulares no pasan de peso 500 ni se ponen en mayúsculas; la jerarquía sale del tamaño y del aire, no del grosor.",
+        "section": "typography"
+      },
+      {
+        "name": "The Warm Shadow Rule",
+        "body": "Las sombras se tiñen de melocotón (hue 40) y son difusas. Nada de sombras grises, duras o desplazadas.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Two Arc Rule",
+        "body": "La elipse de dos arcos del logo es el único grafismo: marco, viñeta, separador, sello e indicador. No se añaden iconos ilustrativos ni formas decorativas ajenas a ella.",
+        "section": "shapes"
+      }
     ],
     "dos": [
       "Do reservar el coral del logo para el botón de WhatsApp y el grafismo de la elipse; usa coral tinta para trazos sobre fondo claro.",
