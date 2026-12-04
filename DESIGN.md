@@ -121,7 +121,7 @@ El sistema reproduce la consulta física de Claudia: paredes de listones vertica
 
 La elipse de dos arcos del logo es el grafismo del sistema entero. Enmarca las fotos (óvalos, arco de medio punto), marca cada especialidad y cada viñeta, separa las técnicas de la marquesina, gira en el sello y señala la zona activa en la silueta del cuerpo. No hay iconografía genérica que compita con ella: los pocos iconos funcionales son de trazo fino (1.6 px).
 
-El movimiento es lento y sin rebote (curva `ease-out` 0.22,1,0.36,1): trazos que se dibujan, apariciones con desenfoque suave, pasos que se iluminan, marquesina a 48 s, sello a 24 s. Todo se detiene o desaparece con `prefers-reduced-motion`.
+El movimiento es lento y sin rebote (curva `ease-out` 0.22,1,0.36,1): trazos que se dibujan, apariciones con desenfoque suave, la curva del dolor del método (línea en coral tinta que se dibuja con el scroll uniendo las lentes de los 4 pasos en escalera), marquesina a 48 s, sello a 24 s. Todo se detiene o desaparece con `prefers-reduced-motion`.
 
 **Key Characteristics:**
 - Crema de lino como lienzo; melocotón para campos y superficies; negro azulado para texto y estados seleccionados.

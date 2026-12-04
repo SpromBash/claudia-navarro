@@ -21,6 +21,6 @@ FIRST VIEWPORT: escritorio, dos columnas asimétricas: izquierda titular grande 
 
 FORM: pinned. seed: none (pinned) · Mundo: "pastel cálido naranjas y rosados, que no sean chillones sino cálidos… profesional y minimalista" + styles/melocoton.md (aprobado). Experiencia de la primera pantalla y del recorrido, fijada por las respuestas confirmadas de Tecén: "Botón WhatsApp" como forma de pedir cita; interactivos elegidos "Selector consulta vs domicilio, Animaciones suaves al scroll, FAQ acordeón / testimonios"; y su aprobación de la propuesta con "¿Dónde te duele?" como elemento estrella, pasos 01–04 que se iluminan, marquesina, sello y hero con foto/vídeo tratando ("prosigue").
 
-Signature interaction: "¿Dónde te duele?" (silueta SVG con zonas). Motion grammar: dibujo de trazo de la elipse (entrada), aparición con desenfoque suave en bloques clave, pasos sticky que se iluminan, marquesina lenta. Todo bajo reduced-motion.
+Signature interaction: "¿Dónde te duele?" (silueta SVG con zonas). Motion grammar: dibujo de trazo de la elipse (entrada), aparición con desenfoque suave en bloques clave, curva del dolor del método dibujada con el scroll (sustituye a los pasos sticky, 2026-12-04), marquesina lenta. Todo bajo reduced-motion.
 
 FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance
