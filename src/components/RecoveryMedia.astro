@@ -29,7 +29,7 @@ const techniques = specialties.filter((s) => s.id !== "cronico");
 {media.kind === "plan" && (
   <div class="rm__card">
     <p class="rm__title">Tu plan para casa</p>
-    <ol class="rm__plan">{homePlan.map((p) => <li>{p}</li>)}</ol>
+    <ol class="rm__plan">{homePlan.map((p) => { const [name, dose] = p.split(" · "); return <li><span>{name}{dose && <> · <span style="white-space: nowrap">{dose}</span></>}</span></li>; })}</ol>
     <p class="rm__note">Ejemplo de plan · cada paciente tiene el suyo</p>
   </div>
 )}

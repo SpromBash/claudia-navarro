@@ -12,8 +12,8 @@ const osmEmbed = g ? `https://www.openstreetmap.org/export/embed.html?bbox=${bbo
 ---
 <div class="overflow-hidden rounded-lg border border-border bg-surface-2">
   {g && (
-    <div class="relative aspect-[4/3] md:aspect-[16/10]" data-map={osmEmbed}>
-      <div class="absolute inset-0 grid place-items-center p-6 text-center">
+    <div class="relative grid aspect-[4/3] md:aspect-[16/10]" data-map={osmEmbed}>
+      <div class="grid place-items-center p-6 text-center">
         <div>
           <p class="font-semibold">Mapa de OpenStreetMap</p>
           <p class="mt-1 text-step--1 text-text-muted">Al cargarlo, tu navegador se conectará con openstreetmap.org.</p>

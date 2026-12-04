@@ -13,8 +13,8 @@ import BrandMark from "./BrandMark.astro";
       <span class="flex items-center gap-3"><BrandMark class="w-8 sm:w-10 shrink-0 text-accent-text" draw /><span class="leading-none whitespace-nowrap">Claudia Navarro<span class="block mt-1 font-body text-step--1 text-text-muted tracking-normal">Fisioterapeuta</span></span></span>
     </a>
 
-    <nav aria-label="Principal" class="hidden md:block">
-      <ul class="flex items-center gap-7 text-step--1">
+    <nav aria-label="Principal" class="hidden xl:block">
+      <ul class="flex items-center gap-7 text-step--1 whitespace-nowrap">
         {site.nav.map((item) => (
           <li><a href={url(item.href)} class="no-underline text-text-muted hover:text-text transition-colors">{item.label}</a></li>
         ))}
@@ -23,9 +23,9 @@ import BrandMark from "./BrandMark.astro";
 
     <div class="flex items-center gap-2">
       {site.themeToggle && <ThemeToggle />}
-      <Button href={site.cta.href} size="sm" external class="hidden sm:inline-flex whitespace-nowrap">{site.cta.label}</Button>
+      <Button href={site.cta.href} size="sm" external class="max-sm:hidden whitespace-nowrap">{site.cta.label}</Button>
       {site.nav.length > 0 && (
-        <details class="relative md:hidden">
+        <details class="relative xl:hidden">
           <summary class="list-none cursor-pointer grid place-items-center size-11 rounded-md border border-border" aria-label="Abrir menú">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
           </summary>

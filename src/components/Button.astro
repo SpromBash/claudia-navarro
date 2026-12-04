@@ -21,7 +21,7 @@ const padX = variant === "ghost" ? "" : { sm: "px-4", md: "px-6", lg: "px-8" }[s
 ---
 <a
   href={url(href)}
-  class:list={["inline-flex items-center justify-center gap-2 rounded-pill font-semibold no-underline transition-[filter,background-color,color] duration-[var(--duration-fast)]", variants[variant], sizes[size], padX, cls]}
+  class:list={["inline-flex items-center justify-center text-center gap-2 rounded-pill font-semibold no-underline transition-[filter,background-color,color] duration-[var(--duration-fast)]", variants[variant], sizes[size], padX, cls]}
   {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
   {...rest}
 ><slot /></a>

@@ -59,7 +59,8 @@ import { specialties } from "../data/content";
   .hero__lead { margin-top: 1.5rem; max-width: 46ch; font-size: var(--step-1); line-height: 1.5; color: var(--color-text-muted); }
   .hero__actions { margin-top: 2rem; display: flex; flex-wrap: wrap; gap: .75rem; }
   .hero__actions > :global(a) { white-space: nowrap; }
-  @media (max-width: 520px) { .hero__actions > :global(a) { flex: 1 1 100%; font-size: var(--step-0); } }
+  .hero__grid > * { min-width: 0; }
+  @media (max-width: 520px) { .hero__actions > :global(a) { flex: 1 1 100%; font-size: var(--step-0); white-space: normal; text-align: center; padding-inline: 1rem; } }
 
   .hero__visual { position: relative; justify-self: center; width: min(100%, 24rem); aspect-ratio: 5 / 8; }
   .hero__slats {

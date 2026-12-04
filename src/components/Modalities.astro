@@ -109,6 +109,12 @@ const tabs = [
   .mod__place-town { color: var(--color-text-muted); }
   .mod__place-note { margin-top: .5rem; font-size: var(--step--1); }
   @media (max-width: 520px) { .mod__place { aspect-ratio: 1; padding-inline: 1.5rem; } .mod__tab { padding: 0 1rem; } }
+  @media (max-width: 400px) {
+    .mod__tabs { display: grid; width: 100%; }
+    .mod__tab { padding: 0 .5rem; font-size: var(--step--1); }
+    /* El círculo no deja sitio al texto: pasa a tarjeta redondeada. */
+    .mod__place { aspect-ratio: auto; border-radius: var(--radius-lg); padding: 2rem 1.25rem; }
+  }
   .mod__map { width: 100%; height: auto; color: var(--color-accent); }
   .mod__rings ellipse { stroke-width: 1.5; }
   .mod__rings ellipse:nth-child(1) { fill: color-mix(in oklch, var(--color-accent) 8%, transparent); }
