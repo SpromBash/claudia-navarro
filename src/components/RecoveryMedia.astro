@@ -1,0 +1,52 @@
+---
+// Contenido visual de un paso del método: foto real o tarjeta hecha en código.
+// Cuando lleguen los vídeos de Claudia, el paso 02 pasa a ser un clip de tratamiento.
+import { Image } from "astro:assets";
+import BrandMark from "./BrandMark.astro";
+import { homePlan, specialties } from "../data/content";
+
+export type Media =
+  | { kind: "img"; img: ImageMetadata; pos: string; alt: string }
+  | { kind: "techniques" }
+  | { kind: "plan" };
+interface Props { media: Media; sizes: string }
+const { media, sizes } = Astro.props;
+const techniques = specialties.filter((s) => s.id !== "cronico");
+---
+{media.kind === "img" && (
+  <Image src={media.img} alt={media.alt} widths={[420, 640]} sizes={sizes} style={`object-position:${media.pos}`} class="rm__img" />
+)}
+{media.kind === "techniques" && (
+  <div class="rm__card">
+    <p class="rm__title">Antes de empezar, te explico qué voy a hacer</p>
+    <ul class="rm__tech">
+      {techniques.map((t) => (
+        <li><BrandMark class="rm__mark" /><span><strong>{t.name}</strong>{" "}{t.what.split(/[:.]/)[0]}.</span></li>
+      ))}
+    </ul>
+  </div>
+)}
+{media.kind === "plan" && (
+  <div class="rm__card">
+    <p class="rm__title">Tu plan para casa</p>
+    <ol class="rm__plan">{homePlan.map((p) => <li>{p}</li>)}</ol>
+    <p class="rm__note">Ejemplo de plan · cada paciente tiene el suyo</p>
+  </div>
+)}
+
+<style>
+  .rm__img { width: 100%; height: 100%; object-fit: cover; }
+  .rm__card {
+    height: 100%; padding: clamp(1.5rem, 3vw, 2.5rem); background: var(--color-bg);
+    display: flex; flex-direction: column; justify-content: center; border: 1px solid var(--color-border);
+  }
+  .rm__title { font-family: var(--font-display); font-size: var(--step-2); line-height: 1.15; letter-spacing: -0.02em; max-width: 18ch; }
+  .rm__tech { margin-top: 1.25rem; display: grid; gap: 1rem; }
+  .rm__tech li { display: flex; gap: .85rem; align-items: start; font-size: var(--step--1); color: var(--color-text-muted); }
+  .rm__tech strong { display: block; color: var(--color-text); font-size: var(--step-0); }
+  :global(.rm__mark) { width: 1.9rem; flex-shrink: 0; margin-top: .3rem; color: var(--color-accent-text); }
+  .rm__plan { margin-top: 1rem; display: grid; gap: .55rem; counter-reset: plan; }
+  .rm__plan li { counter-increment: plan; display: flex; gap: .75rem; padding-bottom: .55rem; border-bottom: 1px dashed var(--color-border); font-variant-numeric: tabular-nums; }
+  .rm__plan li::before { content: counter(plan) "."; color: var(--color-accent-text); font-weight: 700; }
+  .rm__note { margin-top: 1rem; font-size: var(--step--1); color: var(--color-text-muted); }
+</style>

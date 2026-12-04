@@ -1,0 +1,20 @@
+---
+import Legal from "../layouts/Legal.astro";
+import { site } from "../site";
+---
+<Legal title="Política de cookies" updated="4 de diciembre de 2026">
+  <h2>¿Usa cookies esta web?</h2>
+  {site.thirdParty.cookieBanner ? (
+    <p>[POR COMPLETAR: lista de cookies, finalidad, proveedor y duración]</p>
+  ) : (
+    <p>No. Esta web no instala cookies propias ni de terceros con fines analíticos o publicitarios. Las tipografías se sirven desde el propio dominio y el mapa solo se carga si lo pides.</p>
+  )}
+  {site.themeToggle && (
+    <>
+      <h2>Almacenamiento local</h2>
+      <p>Si eliges el modo claro u oscuro, el navegador guarda esa preferencia (<code>localStorage</code>, clave <code>theme</code>) para recordarla. No se envía a ningún servidor. Es un almacenamiento que pides tú al pulsar el botón, por lo que no necesita consentimiento previo.</p>
+    </>
+  )}
+  <h2>Cómo borrar los datos guardados</h2>
+  <p>Desde la configuración de tu navegador puedes borrar las cookies y el almacenamiento local de este sitio en cualquier momento.</p>
+</Legal>

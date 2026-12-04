@@ -1,0 +1,15 @@
+---
+// Marco para una foto que aún no existe. Reserva el hueco con la proporción final
+// (evita saltos de diseño, CLS) y dice claramente qué foto falta. Nunca stock genérico.
+interface Props { ratio?: string; label: string; class?: string }
+const { ratio = "4 / 5", label, class: cls = "" } = Astro.props;
+---
+<figure class:list={["relative overflow-hidden bg-surface-2 border border-border", cls]} style={`aspect-ratio: ${ratio}`}>
+  <svg class="absolute inset-0 h-full w-full text-border" aria-hidden="true" preserveAspectRatio="none" viewBox="0 0 100 100">
+    <line x1="0" y1="0" x2="100" y2="100" stroke="currentColor" stroke-width=".3" vector-effect="non-scaling-stroke" />
+    <line x1="100" y1="0" x2="0" y2="100" stroke="currentColor" stroke-width=".3" vector-effect="non-scaling-stroke" />
+  </svg>
+  <figcaption class="absolute inset-x-0 bottom-0 bg-bg/85 p-3 text-step--1 text-text-muted">
+    Foto pendiente: {label}
+  </figcaption>
+</figure>

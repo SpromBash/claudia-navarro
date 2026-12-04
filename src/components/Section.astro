@@ -1,0 +1,19 @@
+---
+// Envoltorio de sección: separación vertical del estilo, ancho de página y encabezado opcional.
+interface Props { id?: string; eyebrow?: string; title?: string; intro?: string; tone?: "bg" | "surface" | "inverse"; class?: string }
+const { id, eyebrow, title, intro, tone = "bg", class: cls = "" } = Astro.props;
+const tones = { bg: "", surface: "bg-surface", inverse: "section-dark bg-bg text-text" };
+const headingId = id && title ? `${id}-title` : undefined;
+---
+<section id={id} aria-labelledby={headingId} class:list={["section", tones[tone], cls]} data-theme={tone === "inverse" ? "dark" : undefined}>
+  <div class="container-page">
+    {(eyebrow || title) && (
+      <header class="mb-10 md:mb-14 measure">
+        {eyebrow && <p class="eyebrow mb-3">{eyebrow}</p>}
+        {title && <h2 id={headingId}>{title}</h2>}
+        {intro && <p class="mt-4 text-step-1 text-text-muted">{intro}</p>}
+      </header>
+    )}
+    <slot />
+  </div>
+</section>

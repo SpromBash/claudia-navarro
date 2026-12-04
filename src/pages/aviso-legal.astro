@@ -1,0 +1,29 @@
+---
+// Contenido mínimo exigido por el art. 10 de la LSSI (knowledge/06).
+import Legal from "../layouts/Legal.astro";
+import { site, clinic } from "../site";
+import { formatAddress, absolute } from "../lib/helpers";
+---
+<Legal title="Aviso legal" updated="4 de diciembre de 2026">
+  <h2>Titular del sitio web</h2>
+  <p>En cumplimiento del artículo 10 de la Ley 34/2002, de servicios de la sociedad de la información y de comercio electrónico (LSSI-CE), se informa:</p>
+  <ul>
+    <li><strong>Titular:</strong> {site.legal.holder}</li>
+    <li><strong>NIF:</strong> {site.legal.nif}</li>
+    <li><strong>Domicilio:</strong> {formatAddress()}</li>
+    {site.email && <li><strong>Correo electrónico:</strong> {site.email}</li>}
+    {site.phone && <li><strong>Teléfono:</strong> {site.phone}</li>}
+    {site.legal.registry && <li><strong>Datos registrales:</strong> {site.legal.registry}</li>}
+    <li><strong>Profesión regulada:</strong> fisioterapeuta, {clinic.collegiate}. Título oficial de Graduada en Fisioterapia expedido en España.</li>
+    <li><strong>Autorización sanitaria:</strong> {clinic.healthRegistry} (Servicio Canario de la Salud).</li>
+    <li><strong>Sitio web:</strong> {absolute("/")}</li>
+  </ul>
+  <h2>Objeto</h2>
+  <p>Este sitio web ofrece información sobre {site.name} y sus servicios de fisioterapia, en consulta y a domicilio. La información de esta web es general y no sustituye a una valoración profesional individual.</p>
+  <h2>Propiedad intelectual</h2>
+  <p>Los textos, imágenes y diseño de este sitio pertenecen a su titular o se usan con licencia. Las fotografías son propiedad de la titular. Tipografías Outfit y Atkinson Hyperlegible Next, con licencia SIL Open Font License 1.1.</p>
+  <h2>Responsabilidad</h2>
+  <p>La titular procura que la información sea correcta y esté actualizada, pero no se responsabiliza del uso que se haga de ella ni del contenido de los sitios externos enlazados (WhatsApp, mapas o redes sociales), que se rigen por sus propias condiciones.</p>
+  <h2>Legislación aplicable</h2>
+  <p>Este aviso legal se rige por la legislación española. Para cualquier controversia, las partes se someten a los juzgados y tribunales que correspondan conforme a la normativa vigente.</p>
+</Legal>

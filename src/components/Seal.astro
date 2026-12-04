@@ -1,0 +1,40 @@
+---
+// Sello giratorio: el texto da la vuelta alrededor del icono del logo. Quieto con reduced-motion.
+import BrandMark from "./BrandMark.astro";
+interface Props { text: string; class?: string }
+const { text, class: cls = "" } = Astro.props;
+---
+<div class:list={["seal", cls]} aria-hidden="true">
+  <svg viewBox="0 0 200 200" class="seal__ring">
+    <defs><path id="seal-circle" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0" /></defs>
+    <text><textPath href="#seal-circle" textLength="488">{text}</textPath></text>
+  </svg>
+  <BrandMark class="seal__mark" />
+</div>
+<style>
+  .seal {
+    position: relative;
+    width: 8.5rem;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: var(--color-bg);
+    color: var(--color-text);
+    box-shadow: var(--shadow-md);
+    display: grid;
+    place-items: center;
+  }
+  .seal__ring { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .seal__ring text {
+    font-family: var(--font-display);
+    font-size: 15px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    fill: currentColor;
+  }
+  :global(.seal__mark) { width: 42%; color: var(--color-accent-text); }
+  @media (prefers-reduced-motion: no-preference) {
+    .seal__ring { animation: spin 24s linear infinite; }
+  }
+  @keyframes spin { to { transform: rotate(1turn); } }
+</style>

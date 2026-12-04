@@ -1,0 +1,48 @@
+/* GENERADO por scripts/build-tokens.mjs desde styles/melocoton.md. No editar: cambia el .md y regenera. */
+
+:root, [data-theme="light"] {
+  --color-bg:          oklch(0.978 0.010 70);   /* crema */
+  --color-surface:     oklch(0.952 0.024 55);   /* melocotón muy suave */
+  --color-surface-2:   oklch(0.918 0.038 45);   /* melocotón (uniforme 2, rebajado) */
+  --color-border:      oklch(0.27 0.025 280 / 0.14);
+  --color-text:        oklch(0.27 0.022 280);   /* negro azulado (uniforme 1) */
+  --color-text-muted:  oklch(0.45 0.022 280);
+  --color-accent:      oklch(0.70 0.100 25);    /* coral del logo */
+  --color-accent-text: oklch(0.50 0.115 28);
+  --color-on-accent:   oklch(0.24 0.022 280);
+  --color-focus:       oklch(0.50 0.115 28);
+  --color-success:     oklch(0.48 0.100 155);
+  --color-warning:     oklch(0.52 0.110 70);
+  --color-danger:      oklch(0.50 0.170 25);
+}
+[data-theme="dark"] {
+  --color-bg:          oklch(0.255 0.022 280);  /* uniforme 1 */
+  --color-surface:     oklch(0.295 0.024 280);
+  --color-surface-2:   oklch(0.335 0.026 280);
+  --color-border:      oklch(0.42 0.026 280);
+  --color-text:        oklch(0.965 0.012 70);
+  --color-text-muted:  oklch(0.80 0.020 60);
+  --color-accent:      oklch(0.74 0.100 27);    /* coral del logo sobre el uniforme */
+  --color-accent-text: oklch(0.80 0.085 30);
+  --color-on-accent:   oklch(0.24 0.022 280);
+  --color-focus:       oklch(0.80 0.085 30);
+  --color-success:     oklch(0.78 0.120 155);
+  --color-warning:     oklch(0.82 0.120 80);
+  --color-danger:      oklch(0.74 0.140 25);
+}
+:root {
+  --font-display: "Outfit Variable", system-ui, sans-serif;
+  --font-body:    "Atkinson Hyperlegible Next Variable", system-ui, sans-serif;
+  --font-mono:    ui-monospace, monospace;
+  --text-base: 1.1875rem;  --text-ratio: 1.22;
+  --leading-body: 1.65;    --tracking-display: -0.02em;  --weight-display: 500;
+  --radius-sm: 8px; --radius-md: 16px; --radius-lg: 28px; --radius-pill: 999px;
+  --shadow-sm: 0 1px 2px oklch(0.27 0.022 280 / 0.05);
+  --shadow-md: 0 8px 24px oklch(0.45 0.06 40 / 0.08);
+  --shadow-lg: 0 24px 48px oklch(0.45 0.06 40 / 0.12);
+  --space-unit: 4px; --section-y: clamp(4rem, 8vw, 7rem);
+  --container: 72rem; --measure: 62ch;
+  --duration-fast: 140ms; --duration-base: 260ms;
+  --ease-out: cubic-bezier(.22,1,.36,1);       /* suave, sin rebote: calma clínica */
+  --ease-in-out: cubic-bezier(.65,0,.35,1);
+}

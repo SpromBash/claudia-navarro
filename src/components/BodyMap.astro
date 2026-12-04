@@ -1,0 +1,169 @@
+---
+// "¿Dónde te duele?": silueta con zonas. Los controles accesibles son los botones de la lista
+// (aria-pressed); los puntos sobre la silueta son un atajo de ratón y táctil que repite la acción.
+import Button from "./Button.astro";
+import BrandMark from "./BrandMark.astro";
+import { zones, specialties } from "../data/content";
+import { whatsappLink } from "../lib/helpers";
+
+// Contorno del cuerpo: medio lado derecho (x ≥ 100), reflejado y suavizado con curvas cuadráticas
+// por los puntos medios. viewBox 200×440.
+const right: [number, number][] = [
+  [109, 62], [110, 76], [126, 83], [141, 90], [149, 104], [154, 140], [158, 182], [161, 222], [164, 252],
+  [160, 266], [153, 262], [151, 232], [146, 196], [140, 156], [134, 130], [132, 162], [127, 196], [132, 226],
+  [131, 274], [125, 320], [127, 362], [119, 402], [127, 418], [109, 422], [106, 404], [108, 362], [106, 322], [104, 272], [100, 248],
+];
+const pts = [...right, ...right.slice(0, -1).reverse().map(([x, y]) => [200 - x, y] as [number, number])];
+const mid = (a: number[], b: number[]) => [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2].map((n) => +n.toFixed(1));
+const ring = [...pts, pts[0], pts[1]];
+let bodyPath = `M${mid(ring[0], ring[1]).join(" ")}`;
+for (let i = 1; i < ring.length - 1; i++) bodyPath += ` Q${ring[i].join(" ")} ${mid(ring[i], ring[i + 1]).join(" ")}`;
+bodyPath += "Z";
+
+const names = Object.fromEntries(specialties.map((s) => [s.id, s.name]));
+const initial = zones.find((z) => z.id === "lumbar")!;
+const phrase: Record<string, string> = {
+  mandibula: "la mandíbula", cervical: "el cuello", hombro: "el hombro", dorsal: "la espalda alta", codo: "el codo o la muñeca",
+  lumbar: "la zona lumbar", cadera: "la cadera", rodilla: "la rodilla", tobillo: "el tobillo o el pie",
+};
+const waText = (id: string) => `Hola Claudia, tengo dolor en ${phrase[id]} y me gustaría pedir cita.`;
+const data = zones.map((z) => ({ ...z, usesNames: z.uses.map((u) => names[u]), wa: whatsappLink(waText(z.id)) }));
+---
+<section id="donde-duele" class="section" aria-labelledby="dd-title">
+  <div class="container-page bm">
+    <div class="bm__intro">
+      <h2 id="dd-title">¿Dónde te duele?</h2>
+      <p class="bm__lead">Toca la zona y te cuento qué suele haber detrás y cómo lo trabajo. Si te encaja, me escribes con el mensaje ya preparado.</p>
+    </div>
+
+    <div class="bm__figure" data-bodymap={JSON.stringify(data)}>
+      <svg viewBox="0 0 200 440" class="bm__body" aria-hidden="true">
+        <path d={bodyPath} class="bm__fill" />
+        <ellipse cx="100" cy="36" rx="19" ry="23" class="bm__fill" />
+        <g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round">
+          <path d={bodyPath} />
+          <ellipse cx="100" cy="36" rx="19" ry="23" />
+        </g>
+      </svg>
+      {data.map((z) => (
+        <button type="button" class:list={["bm__dot", { "is-active": z.id === initial.id }]} style={`left:${z.x}%;top:${z.y}%`} data-zone={z.id} tabindex="-1" aria-hidden="true">
+          <BrandMark class="bm__ring" />
+        </button>
+      ))}
+    </div>
+
+    <div class="bm__side">
+      <ul class="bm__chips" aria-label="Zonas del cuerpo">
+        {data.map((z) => (
+          <li><button type="button" class="bm__chip" data-zone={z.id} aria-pressed={z.id === initial.id ? "true" : "false"} aria-controls="bm-panel">{z.label}</button></li>
+        ))}
+      </ul>
+
+      <div id="bm-panel" class="bm__panel" aria-live="polite">
+        <h3 class="bm__zone" data-f="label">{initial.label}</h3>
+        <dl class="bm__dl">
+          <div><dt>Lo que suele haber detrás</dt><dd data-f="behind">{initial.behind}</dd></div>
+          <div><dt>Cómo lo trabajo</dt><dd data-f="how">{initial.how}</dd></div>
+        </dl>
+        <ul class="bm__uses" data-f="uses">{initial.uses.map((u) => <li>{names[u]}</li>)}</ul>
+        <Button href={whatsappLink(waText(initial.id))!} external data-f="wa" class="bm__cta">Escribir a Claudia sobre esta zona</Button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .bm { display: grid; gap: clamp(2rem, 4vw, 3.5rem); }
+  @media (min-width: 900px) {
+    .bm { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); grid-template-areas: "intro intro" "fig side"; align-items: start; }
+    .bm__intro { grid-area: intro; }
+    .bm__figure { grid-area: fig; }
+    .bm__side { grid-area: side; }
+  }
+  .bm__lead { margin-top: 1rem; max-width: 50ch; font-size: var(--step-1); color: var(--color-text-muted); }
+
+  .bm__figure { position: relative; width: min(100%, 17rem); aspect-ratio: 200 / 440; justify-self: center; }
+  .bm__body { width: 100%; height: 100%; color: var(--color-text); overflow: visible; }
+  .bm__fill { fill: var(--color-surface); }
+  .bm__dot {
+    position: absolute; width: 56px; height: 44px; translate: -50% -50%;
+    display: grid; place-items: center; border-radius: 50%; cursor: pointer;
+  }
+  .bm__dot::before {
+    content: ""; position: absolute; width: 30px; height: 20px; border-radius: 50%;
+    background: color-mix(in oklch, var(--color-accent) 32%, transparent);
+    transition: background-color var(--duration-fast), transform var(--duration-base) var(--ease-out);
+  }
+  .bm__dot:hover::before { background: color-mix(in oklch, var(--color-accent) 52%, transparent); transform: scale(1.15); }
+  .bm__dot.is-active::before { background: color-mix(in oklch, var(--color-accent) 58%, transparent); }
+  :global(.bm__ring) { position: relative; width: 54px; color: var(--color-accent-text); opacity: 0; transform: scale(.6); transition: opacity var(--duration-base), transform var(--duration-base) var(--ease-out); }
+  .bm__dot.is-active :global(.bm__ring) { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: no-preference) {
+    .bm__dot.is-active :global(.bm__ring) { animation: ring-breathe 2.6s var(--ease-in-out) infinite; }
+  }
+  @keyframes ring-breathe { 50% { transform: scale(1.12); } }
+
+  .bm__chips { display: flex; flex-wrap: wrap; gap: .5rem; }
+  .bm__chip {
+    min-height: 44px; padding: 0 1.1rem; border-radius: var(--radius-pill);
+    border: 1px solid var(--color-border); background: var(--color-bg); cursor: pointer;
+    font-size: var(--step--1); transition: background-color var(--duration-fast), border-color var(--duration-fast), color var(--duration-fast);
+  }
+  .bm__chip:hover { border-color: var(--color-text); }
+  .bm__chip[aria-pressed="true"] { background: var(--color-text); color: var(--color-bg); border-color: var(--color-text); }
+
+  .bm__panel {
+    margin-top: 1.5rem; padding: clamp(1.5rem, 3vw, 2.5rem);
+    border-radius: var(--radius-lg); background: var(--color-surface);
+    box-shadow: var(--shadow-md);
+  }
+  .bm__zone { font-size: clamp(2rem, 4vw, 3rem); letter-spacing: -0.03em; }
+  .bm__dl { margin-top: 1.25rem; display: grid; gap: 1.1rem; }
+  .bm__dl dt { font-weight: 700; }
+  .bm__dl dd { margin-top: .25rem; color: var(--color-text-muted); max-width: 55ch; }
+  .bm__uses { margin-top: 1.25rem; display: flex; flex-wrap: wrap; gap: .5rem; }
+  .bm__uses li { padding: .3rem .85rem; border-radius: var(--radius-pill); background: var(--color-surface-2); font-size: var(--step--1); }
+  :global(.bm__cta) { margin-top: 1.75rem; }
+  .bm__panel.is-swapping > * { opacity: 0; transform: translateY(6px); }
+  @media (prefers-reduced-motion: no-preference) {
+    .bm__panel > * { transition: opacity var(--duration-base) var(--ease-out), transform var(--duration-base) var(--ease-out); }
+  }
+</style>
+
+<script>
+  type Zone = { id: string; label: string; behind: string; how: string; usesNames: string[]; wa: string };
+  const fig = document.querySelector<HTMLElement>("[data-bodymap]");
+  if (fig) {
+    const zones: Zone[] = JSON.parse(fig.dataset.bodymap!);
+    const root = fig.closest("section")!;
+    const panel = root.querySelector<HTMLElement>("#bm-panel")!;
+    const f = (k: string) => panel.querySelector<HTMLElement>(`[data-f="${k}"]`)!;
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    const select = (id: string) => {
+      const z = zones.find((x) => x.id === id);
+      if (!z) return;
+      root.querySelectorAll<HTMLElement>("[data-zone]").forEach((el) => {
+        const on = el.dataset.zone === id;
+        el.classList.toggle("is-active", on);
+        if (el.hasAttribute("aria-pressed")) el.setAttribute("aria-pressed", String(on));
+      });
+      const apply = () => {
+        f("label").textContent = z.label;
+        f("behind").textContent = z.behind;
+        f("how").textContent = z.how;
+        f("uses").replaceChildren(...z.usesNames.map((n) => Object.assign(document.createElement("li"), { textContent: n })));
+        (f("wa") as HTMLAnchorElement).href = z.wa;
+        panel.classList.remove("is-swapping");
+      };
+      if (reduce) return apply();
+      panel.classList.add("is-swapping");
+      setTimeout(apply, 180);
+    };
+
+    root.addEventListener("click", (e) => {
+      const btn = (e.target as HTMLElement).closest<HTMLElement>("button[data-zone]");
+      if (btn) select(btn.dataset.zone!);
+    });
+  }
+</script>

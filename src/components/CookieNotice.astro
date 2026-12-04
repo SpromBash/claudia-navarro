@@ -1,0 +1,38 @@
+---
+// Banner de cookies. SOLO aparece si el sitio usa servicios de terceros que ponen
+// cookies no técnicas (analítica con cookies, mapas incrustados sin clic…).
+// Guía AEPD (julio de 2023): "Rechazar" en la primera capa, al mismo nivel y formato que "Aceptar" (knowledge/06).
+// Estrategia por defecto de webforge: no usar ese tipo de servicios → no hace falta banner.
+import { site } from "../site";
+import { url } from "../lib/helpers";
+// Se activa a mano (site.thirdParty.cookieBanner = true) solo si se añade un servicio con cookies no técnicas.
+const needsBanner = site.thirdParty.cookieBanner === true;
+---
+{needsBanner && (
+  <div id="cookie-banner" role="dialog" aria-labelledby="cookie-title" hidden
+       class="fixed inset-x-3 bottom-3 z-50 mx-auto max-w-xl rounded-lg border border-border bg-surface p-5 shadow-lg">
+    <p id="cookie-title" class="font-semibold">Cookies</p>
+    <p class="mt-1 text-step--1 text-text-muted">
+      Usamos cookies de terceros para [FINALIDAD]. Puedes aceptarlas o rechazarlas. <a href={url("/cookies/")}>Más información</a>.
+    </p>
+    <div class="mt-4 grid grid-cols-2 gap-3">
+      <button type="button" data-consent="rejected" class="min-h-11 rounded-md border border-text font-semibold">Rechazar</button>
+      <button type="button" data-consent="accepted" class="min-h-11 rounded-md border border-text font-semibold">Aceptar</button>
+    </div>
+  </div>
+)}
+<script>
+  const banner = document.getElementById("cookie-banner");
+  if (banner) {
+    let choice: string | null = null;
+    try { choice = localStorage.getItem("consent"); } catch {}
+    if (!choice) banner.hidden = false;
+    banner.addEventListener("click", (e) => {
+      const v = (e.target as HTMLElement).dataset.consent;
+      if (!v) return;
+      try { localStorage.setItem("consent", v); } catch {}
+      banner.hidden = true;
+      document.dispatchEvent(new CustomEvent("consent", { detail: v }));
+    });
+  }
+</script>

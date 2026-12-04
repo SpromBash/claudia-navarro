@@ -1,0 +1,14 @@
+---
+// Barra de acción fija abajo en móvil (oculta en escritorio). Para sectores donde
+// la conversión es inmediata: restaurante, alimentación, alquiler.
+import Button from "./Button.astro";
+interface Props { primary: { label: string; href: string; external?: boolean }; secondary?: { label: string; href: string } }
+const { primary, secondary } = Astro.props;
+---
+<div class="h-20 md:hidden" aria-hidden="true"></div>
+<div class="fixed inset-x-0 bottom-0 z-30 border-t border-border bg-bg/95 p-3 backdrop-blur md:hidden">
+  <div class:list={["grid gap-3", secondary ? "grid-cols-2" : "grid-cols-1"]}>
+    {secondary && <Button href={secondary.href} variant="secondary">{secondary.label}</Button>}
+    <Button href={primary.href} external={primary.external}>{primary.label}</Button>
+  </div>
+</div>

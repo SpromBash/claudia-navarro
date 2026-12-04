@@ -1,0 +1,14 @@
+---
+// Botones de contacto directo (WhatsApp, llamada, correo). Solo aparecen los que existan en site.ts.
+import { site } from "../site";
+import { whatsappLink, telLink } from "../lib/helpers";
+import Button from "./Button.astro";
+interface Props { whatsappText?: string; class?: string }
+const { whatsappText, class: cls = "" } = Astro.props;
+const wa = whatsappLink(whatsappText);
+---
+<div class:list={["flex flex-wrap gap-3", cls]}>
+  {wa && <Button href={wa} external>WhatsApp</Button>}
+  {site.phone && <Button href={telLink()!} variant="secondary">Llamar · {site.phone}</Button>}
+  {site.email && <Button href={`mailto:${site.email}`} variant="ghost">{site.email}</Button>}
+</div>

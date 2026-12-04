@@ -1,0 +1,144 @@
+---
+// Selector Consulta / Domicilio con el patrón de pestañas (WAI-ARIA Tabs). Sin JS se ven los dos paneles.
+import Button from "./Button.astro";
+import BrandMark from "./BrandMark.astro";
+import { modalities } from "../data/content";
+import { site, clinic } from "../site";
+import { whatsappLink } from "../lib/helpers";
+
+const tabs = [
+  { id: "consulta", ...modalities.consulta, wa: whatsappLink("Hola Claudia, me gustaría pedir cita en la consulta.") },
+  { id: "domicilio", ...modalities.domicilio, wa: whatsappLink("Hola Claudia, me gustaría una sesión a domicilio. Vivo en …") },
+];
+---
+<section id="modalidades" class="section" aria-labelledby="mod-title">
+  <div class="container-page">
+    <div class="mod__head">
+      <h2 id="mod-title">En mi consulta o en tu casa.</h2>
+      <div class="mod__tabs" role="tablist" aria-label="Modalidad" data-tabs>
+        <span class="mod__thumb" aria-hidden="true"></span>
+        {tabs.map((t, i) => (
+          <button type="button" role="tab" id={`tab-${t.id}`} aria-controls={`panel-${t.id}`} aria-selected={i === 0 ? "true" : "false"} tabindex={i === 0 ? 0 : -1} class="mod__tab">{t.label}</button>
+        ))}
+      </div>
+    </div>
+
+    {tabs.map((t, i) => (
+      <div role="tabpanel" id={`panel-${t.id}`} aria-labelledby={`tab-${t.id}`} class="mod__panel" data-panel={t.id} tabindex="0">
+        <div class="mod__info">
+          <p class="mod__price"><span class="mod__amount">{t.price}</span> <span class="mod__dur">{t.duration}</span></p>
+          <p class="mod__best"><strong>Ideal para:</strong> {t.bestFor}</p>
+          <ul class="mod__list">
+            {t.includes.map((x) => <li><BrandMark class="mod__tick" />{x}</li>)}
+          </ul>
+          <p class="mod__extra">{t.extra}</p>
+          <Button href={t.wa!} external size="lg" class="mod__cta">{t.id === "consulta" ? "Pedir cita en la consulta" : "Pedir sesión a domicilio"}</Button>
+        </div>
+
+        <figure class="mod__visual">
+          {t.id === "consulta" ? (
+            <div class="mod__place">
+              <BrandMark class="mod__place-mark" />
+              <p class="mod__place-street">{site.address.street}</p>
+              <p class="mod__place-town">{site.address.locality}</p>
+              <p class="mod__place-note">Consulta con gimnasio funcional propio</p>
+            </div>
+          ) : (
+            <svg viewBox="0 0 400 300" class="mod__map" role="img" aria-labelledby={`map-${t.id}`}>
+              <title id={`map-${t.id}`}>Zona de domicilio: {clinic.homeArea.join(", ")}</title>
+              <g fill="none" stroke="currentColor" class="mod__rings">
+                <ellipse cx="200" cy="150" rx="185" ry="130" />
+                <ellipse cx="200" cy="150" rx="130" ry="92" />
+                <ellipse cx="200" cy="150" rx="72" ry="52" />
+              </g>
+              <circle cx="200" cy="150" r="7" class="mod__pin" />
+              <g class="mod__labels">
+                <text x="200" y="182" text-anchor="middle">La Laguna</text>
+                <text x="168" y="58" text-anchor="middle">Tegueste</text>
+                <text x="300" y="232" text-anchor="middle">Santa Cruz</text>
+                <text x="108" y="252" text-anchor="middle">El Rosario</text>
+              </g>
+            </svg>
+          )}
+          <figcaption>{t.id === "consulta" ? "Te espero en el centro de La Laguna." : "Zona orientativa: si vives cerca, escríbeme y lo vemos."}</figcaption>
+        </figure>
+      </div>
+    ))}
+  </div>
+</section>
+
+<style>
+  .mod__head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 1.5rem 3rem; }
+  .mod__head h2 { max-width: 14ch; }
+  .mod__tabs { position: relative; display: inline-grid; max-width: 100%; grid-template-columns: 1fr 1fr; padding: .35rem; border-radius: var(--radius-pill); background: var(--color-surface-2); }
+  .mod__thumb { position: absolute; top: .35rem; bottom: .35rem; left: .35rem; width: calc(50% - .35rem); border-radius: var(--radius-pill); background: var(--color-text); transition: transform var(--duration-base) var(--ease-out); }
+  .mod__tabs[data-active="1"] .mod__thumb { transform: translateX(100%); }
+  .mod__tab { position: relative; min-height: 48px; padding: 0 1.4rem; white-space: nowrap; border-radius: var(--radius-pill); font-weight: 600; cursor: pointer; transition: color var(--duration-base); }
+  .mod__tab[aria-selected="true"] { color: var(--color-bg); }
+  :global(html:not(.js)) .mod__tabs { display: none; }
+
+  .mod__panel { margin-top: clamp(2rem, 4vw, 3rem); display: grid; grid-template-columns: minmax(0, 1fr); gap: 2.5rem; border-radius: var(--radius-lg); }
+  .mod__panel + .mod__panel { margin-top: 4rem; }
+  :global(html.js) .mod__panel + .mod__panel { margin-top: clamp(2rem, 4vw, 3rem); }
+  @media (min-width: 900px) { .mod__panel { grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); align-items: center; gap: 4rem; } }
+  .mod__panel[hidden] { display: none; }
+  @media (prefers-reduced-motion: no-preference) {
+    .mod__panel.is-entering > * { animation: mod-in .5s var(--ease-out) both; }
+    .mod__panel.is-entering > :nth-child(2) { animation-delay: .06s; }
+  }
+  @keyframes mod-in { from { opacity: 0; transform: translateY(10px); filter: blur(4px); } }
+
+  .mod__price { display: flex; align-items: baseline; flex-wrap: wrap; gap: .25rem .75rem; }
+  .mod__amount { font-family: var(--font-display); font-size: clamp(3rem, 7vw, 5rem); line-height: 1; letter-spacing: -0.04em; font-variant-numeric: tabular-nums; }
+  .mod__dur { color: var(--color-text-muted); }
+  .mod__best { margin-top: 1.25rem; max-width: 48ch; }
+  .mod__list { margin-top: 1.25rem; display: grid; gap: .6rem; }
+  .mod__list li { display: flex; align-items: center; gap: .75rem; }
+  :global(.mod__tick) { width: 1.6rem; flex-shrink: 0; color: var(--color-accent-text); }
+  .mod__extra { margin-top: 1.25rem; font-size: var(--step--1); color: var(--color-text-muted); }
+  :global(.mod__cta) { margin-top: 1.75rem; }
+
+  .mod__visual { display: grid; gap: .75rem; min-width: 0; }
+  .mod__visual figcaption { font-size: var(--step--1); color: var(--color-text-muted); text-align: center; }
+  .mod__place {
+    width: 100%; max-width: 30rem; margin-inline: auto; aspect-ratio: 4 / 3; border-radius: 50%; display: grid; overflow: hidden; place-content: center; text-align: center; gap: .2rem;
+    background: var(--color-surface); border: 1px solid var(--color-border);
+  }
+  :global(.mod__place-mark) { width: 4.5rem; margin: 0 auto .75rem; color: var(--color-accent-text); }
+  .mod__place-street { font-family: var(--font-display); font-size: var(--step-2); letter-spacing: -0.02em; }
+  .mod__place-town { color: var(--color-text-muted); }
+  .mod__place-note { margin-top: .5rem; font-size: var(--step--1); }
+  @media (max-width: 520px) { .mod__place { aspect-ratio: 1; padding-inline: 1.5rem; } .mod__tab { padding: 0 1rem; } }
+  .mod__map { width: 100%; height: auto; color: var(--color-accent); }
+  .mod__rings ellipse { stroke-width: 1.5; }
+  .mod__rings ellipse:nth-child(1) { fill: color-mix(in oklch, var(--color-accent) 8%, transparent); }
+  .mod__rings ellipse:nth-child(2) { fill: color-mix(in oklch, var(--color-accent) 10%, transparent); }
+  .mod__rings ellipse:nth-child(3) { fill: color-mix(in oklch, var(--color-accent) 14%, transparent); }
+  .mod__pin { fill: var(--color-text); stroke: var(--color-bg); stroke-width: 3; }
+  .mod__labels text { font-family: var(--font-body); font-size: 17px; fill: var(--color-text); }
+  .mod__labels text:first-child { font-weight: 700; }
+</style>
+
+<script>
+  const tablist = document.querySelector<HTMLElement>("[data-tabs]");
+  if (tablist) {
+    const tabs = [...tablist.querySelectorAll<HTMLButtonElement>('[role="tab"]')];
+    const panels = tabs.map((t) => document.getElementById(t.getAttribute("aria-controls")!)!);
+    const show = (i: number, focus = false) => {
+      tabs.forEach((t, j) => { t.setAttribute("aria-selected", String(i === j)); t.tabIndex = i === j ? 0 : -1; });
+      panels.forEach((p, j) => {
+        p.hidden = i !== j;
+        if (i === j) { p.classList.remove("is-entering"); void p.offsetWidth; p.classList.add("is-entering"); }
+      });
+      tablist.dataset.active = String(i);
+      if (focus) tabs[i].focus();
+    };
+    panels.forEach((p, j) => (p.hidden = j !== 0));
+    tabs.forEach((t, i) => {
+      t.addEventListener("click", () => show(i));
+      t.addEventListener("keydown", (e) => {
+        if (e.key === "ArrowRight" || e.key === "ArrowLeft") { e.preventDefault(); show((i + 1) % tabs.length, true); }
+      });
+    });
+  }
+</script>

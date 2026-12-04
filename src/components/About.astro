@@ -1,0 +1,36 @@
+---
+import { Image } from "astro:assets";
+import portrait from "../assets/claudia-imagen.jpg";
+import { clinic } from "../site";
+---
+<section id="sobre-mi" class="section" aria-labelledby="about-title">
+  <div class="container-page about">
+    <div class="about__photo reveal">
+      <Image src={portrait} alt="Claudia Navarro sonriendo en su consulta, delante del cartel circular con su logo" widths={[400, 640]} sizes="(min-width: 900px) 400px, 80vw" class="about__img" />
+    </div>
+    <div class="about__text">
+      <h2 id="about-title">Soy Claudia. Me gusta ver a mis pacientes salir mejor de lo que entraron.</h2>
+      <div class="about__body">
+        <p>Llevo más de {clinic.yearsExperience} años como fisioterapeuta. He tratado desde lesiones del día a día hasta casos complejos: personas que han sufrido un ictus, que han perdido mucha movilidad o que son muy mayores.</p>
+        <p>Trabajo con las manos, con electropunción cuando hace falta y, sobre todo, con ejercicio: por eso monté un pequeño gimnasio en la consulta. Te explico lo que hago y por qué, y siempre con buen ánimo, porque recuperarse también va de eso.</p>
+      </div>
+      <dl class="about__facts">
+        <div><dt>Colegiada</dt><dd>{clinic.collegiate}</dd></div>
+        <div><dt>Formación</dt><dd>Graduada en Fisioterapia · Formación avanzada en fisioterapia invasiva y electropunción</dd></div>{/* EJEMPLO: formación real */}
+      </dl>
+    </div>
+  </div>
+</section>
+
+<style>
+  .about { display: grid; gap: clamp(2.5rem, 5vw, 5rem); align-items: center; }
+  @media (min-width: 900px) { .about { grid-template-columns: 0.8fr 1.2fr; } }
+  .about__photo { justify-self: center; width: min(100%, 25rem); aspect-ratio: 4 / 5.4; border-radius: 50%; overflow: hidden; background: var(--color-surface-2); box-shadow: var(--shadow-lg); }
+  .about__img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 42%; }
+  .about__text h2 { max-width: 20ch; }
+  .about__body { margin-top: 1.5rem; display: grid; gap: 1rem; max-width: 58ch; font-size: var(--step-1); line-height: 1.55; color: var(--color-text-muted); }
+  .about__facts { margin-top: 2rem; display: grid; gap: 1rem; padding-top: 1.5rem; border-top: 1px solid var(--color-border); }
+  @media (min-width: 640px) { .about__facts { grid-template-columns: 1fr 1fr; gap: 2rem; } }
+  .about__facts dt { font-weight: 700; }
+  .about__facts dd { margin-top: .2rem; color: var(--color-text-muted); font-size: var(--step--1); }
+</style>

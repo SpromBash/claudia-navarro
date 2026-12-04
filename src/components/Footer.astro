@@ -1,0 +1,32 @@
+---
+import { site, clinic } from "../site";
+import { url, formatAddress, telLink } from "../lib/helpers";
+const year = new Date().getFullYear();
+---
+<footer class="border-t border-border bg-surface text-step--1">
+  <div class="container-page grid gap-8 py-12 md:grid-cols-3">
+    <div>
+      <p class="font-display text-step-1">{site.name}</p>
+      <p class="mt-2 text-text-muted">{formatAddress()}</p>
+      {site.phone && <p class="mt-1"><a href={telLink()}>{site.phone}</a></p>}
+      {site.email && <p class="mt-1"><a href={`mailto:${site.email}`}>{site.email}</a></p>}
+    </div>
+    <div class="text-text-muted">
+      <p>{clinic.collegiate}</p>
+      <p class="mt-1">{clinic.healthRegistry}</p>
+    </div>
+    <slot />
+    <nav aria-label="Legal" class="md:col-start-3">
+      <ul class="space-y-2">
+        <li><a href={url("/aviso-legal/")}>Aviso legal</a></li>
+        <li><a href={url("/privacidad/")}>Privacidad</a></li>
+        <li><a href={url("/cookies/")}>Cookies</a></li>
+        {site.social.map((s) => <li><a href={s.url} rel="noopener noreferrer" target="_blank">{s.label}</a></li>)}
+      </ul>
+    </nav>
+  </div>
+  <div class="container-page border-t border-border py-5 text-text-muted flex flex-wrap justify-between gap-2">
+    <span>© {year} {site.legal.holder}</span>
+    <span>Fisioterapia en La Laguna y a domicilio</span>
+  </div>
+</footer>

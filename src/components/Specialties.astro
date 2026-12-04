@@ -1,0 +1,52 @@
+---
+import BrandMark from "./BrandMark.astro";
+import { specialties, alsoTreat } from "../data/content";
+---
+<section id="especialidades" class="section bg-surface arc-top" aria-labelledby="esp-title">
+  <div class="container-page">
+    <div class="esp__head">
+      <h2 id="esp-title">Cuatro especialidades, un mismo objetivo: que vuelvas a moverte sin dolor.</h2>
+    </div>
+
+    <ol class="esp__list">
+      {specialties.map((s) => (
+        <li class="esp__item reveal">
+          <h3 class="esp__name"><BrandMark class="esp__mark" />{s.name}</h3>
+          <div class="esp__body">
+            <p class="esp__what">{s.what}</p>
+            <p class="esp__for"><span>Para</span> {s.forWho}</p>
+          </div>
+        </li>
+      ))}
+    </ol>
+
+    <div class="esp__also reveal">
+      <p class="esp__also-title">También trato</p>
+      <ul>{alsoTreat.map((a) => <li>{a}</li>)}</ul>
+    </div>
+  </div>
+</section>
+
+<style>
+  .esp__head h2 { max-width: 22ch; }
+  .esp__list { margin-top: clamp(2.5rem, 5vw, 4rem); border-top: 1px solid var(--color-border); }
+  .esp__item {
+    display: grid; gap: 1rem 3rem;
+    padding-block: clamp(1.75rem, 3.5vw, 2.75rem);
+    border-bottom: 1px solid var(--color-border);
+  }
+  @media (min-width: 860px) { .esp__item { grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); align-items: start; } }
+  .esp__name { display: flex; align-items: center; gap: 1rem; font-size: clamp(1.75rem, 3.4vw, 2.75rem); line-height: 1.05; letter-spacing: -0.03em; }
+  :global(.esp__mark) { width: 2.75rem; flex-shrink: 0; color: var(--color-accent-text); transition: transform var(--duration-base) var(--ease-out); }
+  .esp__what { font-size: var(--step-1); line-height: 1.5; max-width: 52ch; }
+  .esp__for { margin-top: .9rem; color: var(--color-text-muted); max-width: 56ch; }
+  .esp__for span { font-weight: 700; color: var(--color-text); margin-right: .35rem; }
+  @media (prefers-reduced-motion: no-preference) {
+    .esp__item:hover :global(.esp__mark) { transform: rotate(-12deg) scale(1.08); }
+  }
+
+  .esp__also { margin-top: clamp(2.5rem, 5vw, 3.5rem); display: flex; flex-wrap: wrap; align-items: baseline; gap: 1rem 1.5rem; }
+  .esp__also-title { font-family: var(--font-display); font-size: var(--step-1); }
+  .esp__also ul { display: flex; flex-wrap: wrap; gap: .6rem; }
+  .esp__also li { padding: .45rem 1rem; border: 1px solid var(--color-border); border-radius: var(--radius-pill); background: var(--color-bg); font-size: var(--step--1); }
+</style>

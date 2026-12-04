@@ -1,0 +1,155 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-04T00:00:00Z",
+  "title": "Design System: Claudia Navarro · Fisioterapeuta",
+  "extensions": {
+    "colorMeta": {
+      "crema-lino": { "role": "neutral", "displayName": "Crema de lino", "canonical": "oklch(0.978 0.010 70)", "tonalRamp": ["oklch(0.20 0.010 70)", "oklch(0.32 0.012 70)", "oklch(0.45 0.014 70)", "oklch(0.58 0.014 70)", "oklch(0.70 0.013 70)", "oklch(0.82 0.012 70)", "oklch(0.91 0.011 70)", "oklch(0.978 0.010 70)"] },
+      "melocoton-suave": { "role": "neutral", "displayName": "Melocotón suave", "canonical": "oklch(0.952 0.024 55)", "tonalRamp": ["oklch(0.20 0.015 55)", "oklch(0.32 0.020 55)", "oklch(0.45 0.026 55)", "oklch(0.58 0.030 55)", "oklch(0.70 0.030 55)", "oklch(0.82 0.028 55)", "oklch(0.90 0.026 55)", "oklch(0.952 0.024 55)"] },
+      "melocoton-uniforme": { "role": "neutral", "displayName": "Melocotón uniforme", "canonical": "oklch(0.918 0.038 45)", "tonalRamp": ["oklch(0.20 0.020 45)", "oklch(0.32 0.030 45)", "oklch(0.45 0.040 45)", "oklch(0.58 0.046 45)", "oklch(0.70 0.046 45)", "oklch(0.82 0.042 45)", "oklch(0.918 0.038 45)", "oklch(0.96 0.020 45)"] },
+      "negro-azulado": { "role": "neutral", "displayName": "Negro azulado", "canonical": "oklch(0.27 0.022 280)", "tonalRamp": ["oklch(0.15 0.015 280)", "oklch(0.27 0.022 280)", "oklch(0.38 0.024 280)", "oklch(0.50 0.024 280)", "oklch(0.62 0.022 280)", "oklch(0.74 0.018 280)", "oklch(0.85 0.012 280)", "oklch(0.95 0.006 280)"] },
+      "pizarra-muted": { "role": "neutral", "displayName": "Pizarra", "canonical": "oklch(0.45 0.022 280)", "tonalRamp": ["oklch(0.15 0.015 280)", "oklch(0.27 0.020 280)", "oklch(0.45 0.022 280)", "oklch(0.55 0.022 280)", "oklch(0.65 0.020 280)", "oklch(0.75 0.016 280)", "oklch(0.85 0.010 280)", "oklch(0.95 0.005 280)"] },
+      "hilo-borde": { "role": "neutral", "displayName": "Hilo", "canonical": "oklch(0.27 0.025 280 / 0.14)" },
+      "coral-logo": { "role": "primary", "displayName": "Coral del logo", "canonical": "oklch(0.70 0.100 25)", "tonalRamp": ["oklch(0.20 0.040 25)", "oklch(0.32 0.070 25)", "oklch(0.45 0.100 26)", "oklch(0.58 0.110 25)", "oklch(0.70 0.100 25)", "oklch(0.80 0.070 25)", "oklch(0.89 0.040 25)", "oklch(0.95 0.018 25)"] },
+      "coral-tinta": { "role": "primary", "displayName": "Coral tinta", "canonical": "oklch(0.50 0.115 28)", "tonalRamp": ["oklch(0.20 0.045 28)", "oklch(0.32 0.080 28)", "oklch(0.50 0.115 28)", "oklch(0.60 0.110 28)", "oklch(0.70 0.090 28)", "oklch(0.80 0.065 28)", "oklch(0.89 0.035 28)", "oklch(0.95 0.015 28)"] },
+      "tinta-sobre-coral": { "role": "neutral", "displayName": "Tinta sobre coral", "canonical": "oklch(0.24 0.022 280)" },
+      "banda-uniforme": { "role": "neutral", "displayName": "Banda uniforme (tema dark)", "canonical": "oklch(0.255 0.022 280)" },
+      "banda-superficie": { "role": "neutral", "displayName": "Superficie de la banda", "canonical": "oklch(0.295 0.024 280)" },
+      "banda-texto": { "role": "neutral", "displayName": "Texto crema de la banda", "canonical": "oklch(0.965 0.012 70)" },
+      "banda-coral": { "role": "primary", "displayName": "Coral sobre uniforme", "canonical": "oklch(0.74 0.100 27)" }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "Titular del hero y del cierre de contacto." },
+      "headline": { "displayName": "Headline", "purpose": "Un h2 por sección, 14–22ch." },
+      "title": { "displayName": "Title", "purpose": "Especialidad, paso del método, zona del cuerpo." },
+      "lead": { "displayName": "Lead", "purpose": "Entradillas y textos de paso en pizarra." },
+      "body": { "displayName": "Body", "purpose": "Texto corrido, 19 px, medida 62ch." },
+      "label": { "displayName": "Label", "purpose": "Chips, etiquetas, navegación, pies." },
+      "figure": { "displayName": "Figure", "purpose": "Precios con cifras tabulares en Outfit." }
+    },
+    "shadows": [
+      { "name": "shadow-sm", "value": "0 1px 2px oklch(0.27 0.022 280 / 0.05)", "purpose": "Tarjetas de opinión sobre melocotón." },
+      { "name": "shadow-md", "value": "0 8px 24px oklch(0.45 0.06 40 / 0.08)", "purpose": "Objetos: sello giratorio, panel de zona." },
+      { "name": "shadow-lg", "value": "0 24px 48px oklch(0.45 0.06 40 / 0.12)", "purpose": "Fotos enmarcadas, escenario del método, menú móvil." }
+    ],
+    "motion": [
+      { "name": "ease-out", "value": "cubic-bezier(.22,1,.36,1)", "purpose": "Curva por defecto: suave, sin rebote." },
+      { "name": "ease-in-out", "value": "cubic-bezier(.65,0,.35,1)", "purpose": "Respiración del anillo activo." },
+      { "name": "duration-fast", "value": "140ms", "purpose": "Color, borde y brillo en hover." },
+      { "name": "duration-base", "value": "260ms", "purpose": "Desplazamientos, pulgar del selector, giro de marcas." },
+      { "name": "draw", "value": "1.1–1.6s ease-out, stroke-dashoffset 1→0", "purpose": "Dibujo de trazo de la elipse en la entrada." },
+      { "name": "reveal", "value": "0.8s ease-out, translateY(18px) + blur(5px) → 0", "purpose": "Aparición de bloques clave al entrar en pantalla." },
+      { "name": "marquee", "value": "48s linear infinite", "purpose": "Marquesina de técnicas." },
+      { "name": "seal-spin", "value": "24s linear infinite", "purpose": "Sello giratorio." }
+    ],
+    "breakpoints": [
+      { "name": "mobile-max", "value": "520px" },
+      { "name": "sm", "value": "640px" },
+      { "name": "md", "value": "768px" },
+      { "name": "two-col", "value": "900px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Botón principal",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "CTA de WhatsApp: el único relleno coral del bloque.",
+      "html": "<a class=\"ds-btn-primary\" href=\"#\">Pedir cita por WhatsApp</a>",
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; min-height: 56px; padding: 0 2rem; border-radius: 999px; background: var(--color-accent, oklch(0.70 0.100 25)); color: var(--color-on-accent, oklch(0.24 0.022 280)); font-family: var(--font-body); font-weight: 600; font-size: 1.449rem; text-decoration: none; transition: filter 140ms; } .ds-btn-primary:hover { filter: brightness(.95); } .ds-btn-primary:focus-visible { outline: 2px solid oklch(0.50 0.115 28); outline-offset: 3px; }"
+    },
+    {
+      "name": "Botón secundario",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Llamar: contorno negro azulado que se rellena en hover.",
+      "html": "<a class=\"ds-btn-secondary\" href=\"#\">Llamar</a>",
+      "css": ".ds-btn-secondary { display: inline-flex; align-items: center; justify-content: center; min-height: 56px; padding: 0 2rem; border-radius: 999px; border: 1px solid oklch(0.27 0.022 280); color: oklch(0.27 0.022 280); background: transparent; font-family: var(--font-body); font-weight: 600; font-size: 1.449rem; text-decoration: none; transition: background-color 140ms, color 140ms; } .ds-btn-secondary:hover { background: oklch(0.27 0.022 280); color: oklch(0.978 0.010 70); } .ds-btn-secondary:focus-visible { outline: 2px solid oklch(0.50 0.115 28); outline-offset: 3px; }"
+    },
+    {
+      "name": "Enlace ghost",
+      "kind": "button",
+      "refersTo": "button-ghost",
+      "description": "Enlace subrayado que alinea con el texto.",
+      "html": "<a class=\"ds-btn-ghost\" href=\"#\">Ver horario</a>",
+      "css": ".ds-btn-ghost { color: oklch(0.27 0.022 280); font-weight: 600; text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; } .ds-btn-ghost:hover { text-decoration-thickness: 2px; } .ds-btn-ghost:focus-visible { outline: 2px solid oklch(0.50 0.115 28); outline-offset: 3px; border-radius: 2px; }"
+    },
+    {
+      "name": "Chip de zona",
+      "kind": "chip",
+      "refersTo": "chip",
+      "description": "Control de \"¿Dónde te duele?\"; pulsado en negro azulado.",
+      "html": "<div style=\"display:flex;gap:.5rem\"><button class=\"ds-chip\" aria-pressed=\"false\">Cuello</button><button class=\"ds-chip\" aria-pressed=\"true\">Lumbar</button></div>",
+      "css": ".ds-chip { min-height: 44px; padding: 0 1.1rem; border-radius: 999px; border: 1px solid oklch(0.27 0.025 280 / 0.14); background: oklch(0.978 0.010 70); color: oklch(0.27 0.022 280); font-size: .973rem; cursor: pointer; transition: background-color 140ms, border-color 140ms, color 140ms; } .ds-chip:hover { border-color: oklch(0.27 0.022 280); } .ds-chip[aria-pressed=\"true\"] { background: oklch(0.27 0.022 280); color: oklch(0.978 0.010 70); border-color: oklch(0.27 0.022 280); } .ds-chip:focus-visible { outline: 2px solid oklch(0.50 0.115 28); outline-offset: 3px; }"
+    },
+    {
+      "name": "Selector segmentado",
+      "kind": "nav",
+      "refersTo": "segmented-tabs",
+      "description": "Consulta / Domicilio: pulgar negro azulado que se desliza.",
+      "html": "<div class=\"ds-seg\" role=\"tablist\"><span class=\"ds-seg__thumb\"></span><button class=\"ds-seg__tab\" role=\"tab\" aria-selected=\"true\">En la consulta</button><button class=\"ds-seg__tab\" role=\"tab\" aria-selected=\"false\">A domicilio</button></div>",
+      "css": ".ds-seg { position: relative; display: inline-grid; grid-template-columns: 1fr 1fr; padding: .35rem; border-radius: 999px; background: oklch(0.918 0.038 45); } .ds-seg__thumb { position: absolute; top: .35rem; bottom: .35rem; left: .35rem; width: calc(50% - .35rem); border-radius: 999px; background: oklch(0.27 0.022 280); transition: transform 260ms cubic-bezier(.22,1,.36,1); } .ds-seg:hover .ds-seg__thumb { transform: translateX(100%); } .ds-seg__tab { position: relative; min-height: 48px; padding: 0 1.4rem; border: 0; background: none; border-radius: 999px; font-weight: 600; color: oklch(0.27 0.022 280); cursor: pointer; white-space: nowrap; } .ds-seg__tab[aria-selected=\"true\"] { color: oklch(0.978 0.010 70); } .ds-seg__tab:focus-visible { outline: 2px solid oklch(0.50 0.115 28); outline-offset: 3px; }"
+    },
+    {
+      "name": "Panel de zona",
+      "kind": "card",
+      "refersTo": "panel",
+      "description": "Tarjeta melocotón de 28 px con sombra de objeto y etiquetas de técnica.",
+      "html": "<div class=\"ds-panel\"><h3>Lumbar</h3><p><strong>Lo que suele haber detrás</strong><br>Lumbalgia, ciática, dolor que dura meses.</p><ul><li>Terapia manual</li><li>Ejercicio terapéutico</li></ul></div>",
+      "css": ".ds-panel { max-width: 32rem; padding: 2rem; border-radius: 28px; background: oklch(0.952 0.024 55); color: oklch(0.27 0.022 280); box-shadow: 0 8px 24px oklch(0.45 0.06 40 / 0.08); font-family: var(--font-body); } .ds-panel h3 { margin: 0; font-family: var(--font-display); font-weight: 500; font-size: 2.6rem; letter-spacing: -0.03em; line-height: 1.05; } .ds-panel p { margin-top: 1rem; color: oklch(0.45 0.022 280); } .ds-panel strong { color: oklch(0.27 0.022 280); } .ds-panel ul { list-style: none; padding: 0; margin-top: 1rem; display: flex; flex-wrap: wrap; gap: .5rem; } .ds-panel li { padding: .3rem .85rem; border-radius: 999px; background: oklch(0.918 0.038 45); font-size: .973rem; }"
+    },
+    {
+      "name": "Marca de dos arcos",
+      "kind": "custom",
+      "refersTo": "brand-mark",
+      "description": "La elipse del logo como viñeta, separador e indicador; se dibuja al entrar.",
+      "html": "<svg class=\"ds-mark\" viewBox=\"0 0 100 60\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3.2\" stroke-linecap=\"round\"><ellipse cx=\"50\" cy=\"30\" rx=\"46\" ry=\"27\" pathLength=\"1\"/><path d=\"M4 30 Q50 -3 96 30\" pathLength=\"1\"/><path d=\"M4 30 Q50 63 96 30\" pathLength=\"1\"/></svg>",
+      "css": ".ds-mark { width: 4.5rem; color: oklch(0.50 0.115 28); transition: transform 260ms cubic-bezier(.22,1,.36,1); } .ds-mark:hover { transform: rotate(-12deg) scale(1.08); } @media (prefers-reduced-motion: no-preference) { .ds-mark :is(ellipse, path) { stroke-dasharray: 1; stroke-dashoffset: 1; animation: ds-draw 1.1s cubic-bezier(.22,1,.36,1) forwards; } .ds-mark path:nth-of-type(1) { animation-delay: .25s; } .ds-mark path:nth-of-type(2) { animation-delay: .4s; } } @keyframes ds-draw { to { stroke-dashoffset: 0; } }"
+    },
+    {
+      "name": "Foto en óvalo",
+      "kind": "custom",
+      "refersTo": "photo-oval",
+      "description": "Marco ovalado sobre melocotón uniforme con sombra de foto y listones detrás.",
+      "html": "<div class=\"ds-oval\"><div class=\"ds-oval__slats\"></div><div class=\"ds-oval__frame\"></div></div>",
+      "css": ".ds-oval { position: relative; width: 14rem; aspect-ratio: 5 / 8; } .ds-oval__slats { position: absolute; inset: 6% -18% 10% 30%; border-radius: 28px; background: repeating-linear-gradient(90deg, transparent 0 14px, oklch(0.45 0.06 50 / 0.10) 14px 15px), oklch(0.918 0.038 45); } .ds-oval__frame { position: absolute; inset: 4% 6%; border-radius: 50%; background: oklch(0.952 0.024 55); box-shadow: 0 24px 48px oklch(0.45 0.06 40 / 0.12); }"
+    }
+  ],
+  "narrative": {
+    "northStar": "La consulta de listones y lino",
+    "overview": "El sistema reproduce la consulta física de Claudia: paredes de listones verticales claros, lino beige, el cartel negro azulado con el logo en coral y los dos uniformes (negro azulado y naranja pastel). La página es crema de lino con campos de melocotón que entran con un borde curvo, y se cierra con una única banda negro azulado donde el coral brilla. El tono es clínico y cálido a la vez: mucho aire, titulares grandes en Outfit 500 con tracking apretado, y texto de lectura en Atkinson Hyperlegible a 19 px para pacientes mayores o con prisa.\n\nLa elipse de dos arcos del logo es el grafismo del sistema entero. Enmarca las fotos (óvalos, arco de medio punto), marca cada especialidad y cada viñeta, separa las técnicas de la marquesina, gira en el sello y señala la zona activa en la silueta del cuerpo. No hay iconografía genérica que compita con ella: los pocos iconos funcionales son de trazo fino (1.6 px).\n\nEl movimiento es lento y sin rebote (curva ease-out 0.22,1,0.36,1): trazos que se dibujan, apariciones con desenfoque suave, pasos que se iluminan, marquesina a 48 s, sello a 24 s. Todo se detiene o desaparece con prefers-reduced-motion.",
+    "keyCharacteristics": [
+      "Crema de lino como lienzo; melocotón para campos y superficies; negro azulado para texto y estados seleccionados.",
+      "Coral reservado a la acción (CTA de WhatsApp) y al grafismo de la elipse.",
+      "Outfit 500 grande y aireado para titulares y cifras; Atkinson Hyperlegible para leer.",
+      "Formas ovaladas y píldoras; tarjetas con esquina amplia de 28 px.",
+      "Sombras cálidas tintadas de melocotón, nunca grises.",
+      "Una sola banda oscura (el tema dark) para el cierre de contacto."
+    ],
+    "rules": [
+      { "name": "The Coral Is Action Rule", "body": "El coral solo aparece en la llamada a la acción y en el grafismo de la elipse. Un texto, un fondo o un borde decorativo en coral rompe la jerarquía del CTA.", "section": "colors" },
+      { "name": "The Ink Pressed Rule", "body": "El estado seleccionado es siempre negro azulado con texto crema: chip de zona pulsado, pestaña activa del selector, hover del botón secundario y de las flechas del carrusel.", "section": "colors" },
+      { "name": "The Digits In Outfit Rule", "body": "Los dígitos se componen siempre en Outfit (familia \"Cifras\"): el cero tachado de Atkinson parece texto tachado en horarios y precios.", "section": "typography" },
+      { "name": "The Big And Airy Rule", "body": "Los titulares no pasan de peso 500 ni se ponen en mayúsculas; la jerarquía sale del tamaño y del aire, no del grosor.", "section": "typography" },
+      { "name": "The Warm Shadow Rule", "body": "Las sombras se tiñen de melocotón (hue 40) y son difusas. Nada de sombras grises, duras o desplazadas.", "section": "elevation" },
+      { "name": "The Two Arc Rule", "body": "La elipse de dos arcos del logo es el único grafismo: marco, viñeta, separador, sello e indicador. No se añaden iconos ilustrativos ni formas decorativas ajenas a ella.", "section": "shapes" }
+    ],
+    "dos": [
+      "Do reservar el coral del logo para el botón de WhatsApp y el grafismo de la elipse; usa coral tinta para trazos sobre fondo claro.",
+      "Do enmarcar las fotos en óvalo o arco de medio punto, con fondo melocotón uniforme y la sombra de foto.",
+      "Do usar la elipse de dos arcos como viñeta, separador e indicador de estado.",
+      "Do marcar la selección con negro azulado y texto crema.",
+      "Do componer los dígitos en Outfit y los precios con cifras tabulares.",
+      "Do mantener el texto de lectura a 19 px con interlineado 1.65 y medida de 62ch como máximo.",
+      "Do dar a cada movimiento su versión quieta bajo prefers-reduced-motion."
+    ],
+    "donts": [
+      "Don't usar el coral como fondo de sección, color de texto corrido o borde decorativo.",
+      "Don't usar sombras grises, duras o desplazadas.",
+      "Don't subir los titulares de peso 500 ni ponerlos en mayúsculas.",
+      "Don't añadir antetítulos en mayúsculas sobre los titulares; la sección se abre con su h2.",
+      "Don't montar rejillas de tres tarjetas iguales ni columnas simétricas a 50/50 para contenido principal.",
+      "Don't introducir iconos ilustrativos o de relleno; los funcionales van a trazo fino de 1.6 px."
+    ]
+  }
+}

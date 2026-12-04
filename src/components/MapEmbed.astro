@@ -1,0 +1,42 @@
+---
+// Mapa "clic para cargar": hasta que el visitante pulsa, no se conecta con
+// OpenStreetMap (no se envía su IP a terceros ni hacen falta cookies; knowledge/06).
+// Sin coordenadas, muestra solo los enlaces para abrir la dirección en Google Maps u OSM.
+import { site } from "../site";
+import { formatAddress } from "../lib/helpers";
+const q = encodeURIComponent(`${site.name}, ${formatAddress()}`);
+const gmaps = `https://www.google.com/maps/search/?api=1&query=${q}`;
+const g = site.geo;
+const bbox = g ? [g.lng - 0.004, g.lat - 0.0025, g.lng + 0.004, g.lat + 0.0025].join(",") : "";
+const osmEmbed = g ? `https://www.openstreetmap.org/export/embed.html?bbox=${bbox}&layer=mapnik&marker=${g.lat},${g.lng}` : "";
+---
+<div class="overflow-hidden rounded-lg border border-border bg-surface-2">
+  {g && (
+    <div class="relative aspect-[4/3] md:aspect-[16/10]" data-map={osmEmbed}>
+      <div class="absolute inset-0 grid place-items-center p-6 text-center">
+        <div>
+          <p class="font-semibold">Mapa de OpenStreetMap</p>
+          <p class="mt-1 text-step--1 text-text-muted">Al cargarlo, tu navegador se conectará con openstreetmap.org.</p>
+          <button type="button" class="mt-4 min-h-11 rounded-md border border-text px-5 font-semibold" data-map-load>Cargar mapa</button>
+        </div>
+      </div>
+    </div>
+  )}
+  <p class="flex flex-wrap gap-x-5 gap-y-2 p-4 text-step--1">
+    <a href={gmaps} target="_blank" rel="noopener noreferrer">Abrir en Google Maps<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" class="inline-block align-[-2px] ml-1"><path d="M8 16 16 8M9 8h7v7"/></svg></a>
+    {g && <a href={`https://www.openstreetmap.org/?mlat=${g.lat}&mlon=${g.lng}#map=17/${g.lat}/${g.lng}`} target="_blank" rel="noopener noreferrer">Abrir en OpenStreetMap<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" class="inline-block align-[-2px] ml-1"><path d="M8 16 16 8M9 8h7v7"/></svg></a>}
+  </p>
+</div>
+<script>
+  for (const btn of document.querySelectorAll<HTMLButtonElement>("[data-map-load]")) {
+    btn.addEventListener("click", () => {
+      const box = btn.closest<HTMLElement>("[data-map]")!;
+      const f = document.createElement("iframe");
+      f.src = box.dataset.map!;
+      f.title = "Mapa de ubicación";
+      f.loading = "lazy";
+      f.className = "absolute inset-0 h-full w-full border-0";
+      box.replaceChildren(f);
+    });
+  }
+</script>

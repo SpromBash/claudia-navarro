@@ -1,0 +1,18 @@
+---
+import Base from "./Base.astro";
+interface Props { title: string; updated: string }
+const { title, updated } = Astro.props;
+---
+<Base title={title}>
+  <article class="container-page section measure prose-legal">
+    <p class="eyebrow">Información legal</p>
+    <h1 class="mt-3 text-[length:clamp(var(--step-3),5vw,var(--step-5))]">{title}</h1>
+    <p class="mt-3 text-text-muted text-step--1">Última actualización: {updated}</p>
+    <div role="note" class="mt-8 rounded-md border border-warning p-4 text-step--1">
+      <strong>Borrador orientativo.</strong> Generado a partir de los datos del negocio para que no falte nada
+      de lo que exige la normativa. No es asesoramiento jurídico: el titular debe revisarlo antes de publicar.
+      Busca los textos <code>[POR COMPLETAR]</code>.
+    </div>
+    <slot />
+  </article>
+</Base>

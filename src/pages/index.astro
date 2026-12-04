@@ -1,0 +1,170 @@
+---
+import Base from "../layouts/Base.astro";
+import Hero from "../components/Hero.astro";
+import Marquee from "../components/Marquee.astro";
+import Specialties from "../components/Specialties.astro";
+import BodyMap from "../components/BodyMap.astro";
+import Recovery from "../components/Recovery.astro";
+import Modalities from "../components/Modalities.astro";
+import About from "../components/About.astro";
+import Reviews from "../components/Reviews.astro";
+import Faq from "../components/Faq.astro";
+import OpeningHours from "../components/OpeningHours.astro";
+import MapEmbed from "../components/MapEmbed.astro";
+import Button from "../components/Button.astro";
+import StickyCta from "../components/StickyCta.astro";
+import BrandMark from "../components/BrandMark.astro";
+import { localBusiness } from "../lib/schema";
+import { site, clinic } from "../site";
+import { whatsappLink, telLink, formatAddress, absolute } from "../lib/helpers";
+import { specialties, faq, reviewsVerified } from "../data/content";
+
+const jsonLd = [
+  localBusiness({
+    medicalSpecialty: "Physiotherapy",
+    areaServed: clinic.homeArea.map((name) => ({ "@type": "City", name })),
+    availableService: specialties.map((s) => ({ "@type": "MedicalTherapy", name: s.name, description: s.what })),
+    isAcceptingNewPatients: true,
+  }),
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "@id": absolute("/#faq"),
+    mainEntity: faq.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+  },
+];
+---
+<Base jsonLd={jsonLd} title="Fisioterapeuta en La Laguna y a domicilio">
+  <Hero />
+  <Marquee items={["Terapia manual", "Electropunción", "Ejercicio terapéutico", "Dolor crónico", "Rehabilitación tras un ictus", "Mandíbula y ATM", "Fisioterapia a domicilio"]} />
+  <Specialties />
+  <BodyMap />
+  <Recovery />
+  <Modalities />
+  <About />
+  {(site.fictitious || reviewsVerified) && <Reviews />}
+
+  <section id="preguntas" class="section" aria-labelledby="faq-title">
+    <div class="container-page faq">
+      <h2 id="faq-title">Lo que me preguntáis antes de la primera cita.</h2>
+      <Faq items={faq} />
+    </div>
+  </section>
+
+  <section id="contacto" class="section contact" data-theme="dark" aria-labelledby="contact-title">
+    <div class="container-page contact__grid">
+      <div>
+        <BrandMark class="contact__mark" draw />
+        <h2 id="contact-title" class="contact__title">¿Empezamos? Escríbeme y buscamos tu hueco.</h2>
+        <p class="contact__lead">Respondo los mensajes en el mismo día laborable. Cuéntame qué te pasa y si prefieres venir a la consulta o que vaya a tu casa.</p>
+        <div class="contact__actions">
+          <Button href={whatsappLink()!} external size="lg">Pedir cita por WhatsApp</Button>
+          <Button href={telLink()!} variant="secondary" size="lg">Llamar · {site.phone}</Button>
+        </div>
+        <address class="contact__addr">
+          <span>{formatAddress()}</span>
+          <a href={`mailto:${site.email}`}>{site.email}</a>
+        </address>
+      </div>
+      <div class="contact__side">
+        <OpeningHours />
+        <MapEmbed />
+      </div>
+    </div>
+  </section>
+
+  <StickyCta slot="after" primary={{ label: "WhatsApp", href: whatsappLink()!, external: true }} secondary={{ label: "Llamar", href: telLink()! }} />
+</Base>
+
+<style>
+  .faq { display: grid; gap: 2.5rem; }
+  @media (min-width: 900px) { .faq { grid-template-columns: 0.8fr 1.2fr; gap: 5rem; align-items: start; } }
+  .faq h2 { max-width: 14ch; }
+
+  .contact { background: var(--color-bg); color: var(--color-text); }
+  /* En modo oscuro toda la página ya es negro azulado: el contacto baja un punto para seguir siendo la banda de cierre. */
+  :global(html[data-theme="dark"]) .contact { background: oklch(0.205 0.02 280); }
+  .contact__grid { display: grid; gap: 3rem; }
+  @media (min-width: 900px) { .contact__grid { grid-template-columns: 1.1fr 0.9fr; gap: 5rem; align-items: start; } }
+  :global(.contact__mark) { width: 4.5rem; color: var(--color-accent); }
+  .contact__title { margin-top: 1.5rem; max-width: 15ch; font-size: clamp(2.4rem, 5.5vw, 4.4rem); line-height: 1.04; letter-spacing: -0.035em; }
+  .contact__lead { margin-top: 1.25rem; max-width: 46ch; font-size: var(--step-1); color: var(--color-text-muted); }
+  .contact__actions { margin-top: 2rem; display: flex; flex-wrap: wrap; gap: .75rem; }
+  .contact__actions > :global(a) { white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .contact__addr { margin-top: 2rem; display: grid; gap: .25rem; font-style: normal; color: var(--color-text-muted); }
+  .contact__side { display: grid; gap: 2rem; padding: clamp(1.25rem, 3vw, 2rem); border-radius: var(--radius-lg); background: var(--color-surface); }
+</style>
+
+<style is:global>
+  /* Borde curvo que se aplana al entrar en pantalla (CSS scroll-driven; estático sin soporte). */
+  .arc-top { position: relative; }
+  .arc-top::before {
+    content: ""; position: absolute; left: 0; right: 0; bottom: 100%;
+    height: clamp(28px, 5vw, 72px); background: inherit;
+    border-radius: 50% 50% 0 0 / 100% 100% 0 0; transform-origin: bottom; pointer-events: none;
+  }
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .arc-top::before { animation: arc-flatten linear both; animation-timeline: view(); animation-range: entry 0% entry 100%; }
+    }
+  }
+  @keyframes arc-flatten { from { transform: scaleY(1); } to { transform: scaleY(0.25); } }
+
+  /* Aparición progresiva al hacer scroll: cada bloque sube y se enfoca al entrar, y los hermanos de un
+     mismo grupo entran en cascada (--i lo pone el script). Solo con JS y sin reduced-motion: el
+     contenido es visible por defecto. */
+  @media (prefers-reduced-motion: no-preference) {
+    html.js .reveal {
+      transition: opacity 1s var(--ease-out), transform 1.1s var(--ease-out), filter 1s var(--ease-out);
+      transition-delay: calc(min(var(--i, 0), 6) * 110ms);
+    }
+    html.js .reveal:not(.is-in) { opacity: 0; transform: translateY(48px) scale(.985); filter: blur(8px); }
+    html.js .reveal--side:not(.is-in) { transform: translateX(-40px); }
+  }
+</style>
+
+<script>
+  // Bloques que aparecen al hacer scroll. El hero ya tiene su propia entrada; los pasos del método
+  // (escritorio) y los paneles de modalidades tienen sus propias transiciones y no se tocan.
+  const groups = [
+    "main section:not(.hero) h2",
+    ".bm__lead, .rec__lead",
+    ".esp__item", ".esp__also",
+    ".bm__figure", ".bm__chips > li", ".bm__panel",
+    ".mod__tabs",
+    ".about__text > *",
+    ".rev__card",
+    "#preguntas details",
+    ".contact__grid > div > *", ".contact__side",
+  ];
+  const desktop = matchMedia("(min-width: 900px)").matches;
+  for (const sel of groups) document.querySelectorAll<HTMLElement>(sel).forEach((el) => {
+    if (el.tagName !== "SCRIPT" && el.tagName !== "STYLE") el.classList.add("reveal");
+  });
+  document.querySelector(".about__photo")?.classList.add("reveal--side");
+  // En escritorio entra el marco fijo del método; en móvil (donde ese marco no existe) entran los pasos.
+  document.querySelectorAll(desktop ? ".rec__stage" : ".rec__step").forEach((el) => el.classList.add("reveal"));
+
+  // Cascada: cada .reveal recibe su posición entre los hermanos .reveal de su mismo padre.
+  const els = [...document.querySelectorAll<HTMLElement>(".reveal")];
+  els.forEach((el) => {
+    const sibs = [...(el.parentElement?.children ?? [])].filter((c) => c.classList.contains("reveal"));
+    el.style.setProperty("--i", String(sibs.indexOf(el)));
+  });
+  const show = (el: Element) => el.classList.add("is-in");
+  if ("IntersectionObserver" in window) {
+    // Entra al asomar por abajo; si el scroll fue tan rápido que ya quedó por encima, entra igual.
+    const io = new IntersectionObserver((entries) => {
+      for (const e of entries) {
+        if (!e.isIntersecting && e.boundingClientRect.top > 0) continue;
+        const t = e.target as HTMLElement;
+        // Un carrusel recorta a sus tarjetas: al entrar el carrusel, entran todas en cascada.
+        (t.matches("[data-reviews]") ? t.querySelectorAll(".reveal") : [t]).forEach(show);
+        io.unobserve(t);
+      }
+    }, { rootMargin: "0px 0px -8% 0px" });
+    els.filter((el) => !el.matches(".rev__card")).forEach((el) => io.observe(el));
+    const track = document.querySelector("[data-reviews]");
+    if (track) io.observe(track);
+  } else els.forEach(show);
+</script>

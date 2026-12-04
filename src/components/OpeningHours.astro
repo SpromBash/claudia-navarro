@@ -1,0 +1,39 @@
+---
+// Horario en tabla accesible + estado "Abierto ahora" calculado en el navegador
+// con la hora de Madrid (sin depender de la zona horaria del visitante).
+import { site } from "../site";
+import { DAY_NAMES, DAY_ORDER } from "../lib/helpers";
+const rows = DAY_ORDER.map((d) => ({
+  day: d,
+  slots: site.hours.filter((h) => h.days.includes(d)).map((h) => `${h.opens}–${h.closes}`),
+}));
+---
+<div data-hours={JSON.stringify(site.hours)}>
+  <p class="mb-3 font-semibold" data-hours-status aria-live="polite"></p>
+  <table class="w-full text-left">
+    <caption class="sr-only">Horario de apertura</caption>
+    <tbody>
+      {rows.map((r) => (
+        <tr class="border-b border-border last:border-0" data-day={r.day}>
+          <th scope="row" class="py-2 pr-4 font-normal text-text-muted">{DAY_NAMES[r.day]}</th>
+          <td class="py-2 text-right tabular-nums">{r.slots.length ? r.slots.map((s, i) => <span class="block whitespace-nowrap lg:inline">{i > 0 && <span class="hidden lg:inline" aria-hidden="true"> · </span>}{s}</span>) : "Cerrado"}</td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+  {site.closedNote && <p class="mt-3 text-step--1 text-text-muted">{site.closedNote}</p>}
+</div>
+<script>
+  for (const el of document.querySelectorAll<HTMLElement>("[data-hours]")) {
+    const hours: { days: string[]; opens: string; closes: string }[] = JSON.parse(el.dataset.hours || "[]");
+    const parts = new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/Madrid", weekday: "short", hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).formatToParts(new Date());
+    const wd = parts.find((p) => p.type === "weekday")!.value.slice(0, 2);
+    const now = `${parts.find((p) => p.type === "hour")!.value}:${parts.find((p) => p.type === "minute")!.value}`;
+    const today = hours.filter((h) => h.days.includes(wd));
+    const open = today.find((h) => now >= h.opens && now < h.closes);
+    const next = today.find((h) => now < h.opens);
+    const status = el.querySelector("[data-hours-status]")!;
+    status.textContent = open ? `Abierto ahora · cierra a las ${open.closes}` : next ? `Cerrado · abre hoy a las ${next.opens}` : "Cerrado ahora";
+    el.querySelector(`[data-day="${wd}"]`)?.classList.add("font-semibold");
+  }
+</script>

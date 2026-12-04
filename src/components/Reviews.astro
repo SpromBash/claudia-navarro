@@ -1,0 +1,68 @@
+---
+// Opiniones en una fila desplazable (scroll-snap nativo: táctil, rueda y teclado) con botones
+// anterior/siguiente y arrastre con ratón. Sin reproducción automática.
+import { reviews } from "../data/content";
+---
+<section id="opiniones" class="section bg-surface arc-top" aria-labelledby="rev-title">
+  <div class="container-page">
+    <div class="rev__head">
+      <h2 id="rev-title">Lo que dicen mis pacientes.</h2>
+      <div class="rev__nav">
+        <button type="button" class="rev__btn" data-dir="-1" aria-label="Opinión anterior"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <button type="button" class="rev__btn" data-dir="1" aria-label="Opinión siguiente"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+      </div>
+    </div>
+  </div>
+  <ul class="rev__track" data-reviews tabindex="0" aria-label="Opiniones de pacientes">
+    {reviews.map((r) => (
+      <li class="rev__card">
+        <blockquote>
+          <p>“{r.text}”</p>
+          <footer>{r.name}</footer>
+        </blockquote>
+      </li>
+    ))}
+  </ul>
+</section>
+
+<style>
+  .rev__head { display: flex; align-items: end; justify-content: space-between; gap: 1.5rem; }
+  .rev__head h2 { max-width: 16ch; }
+  .rev__nav { display: flex; gap: .5rem; }
+  .rev__btn { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; border: 1px solid var(--color-text); cursor: pointer; transition: background-color var(--duration-fast), color var(--duration-fast); }
+  .rev__btn:hover { background: var(--color-text); color: var(--color-bg); }
+
+  .rev__track {
+    --pad: max(1.25rem, calc((100vw - var(--container)) / 2));
+    margin-top: clamp(2rem, 4vw, 3rem);
+    display: grid; grid-auto-flow: column; grid-auto-columns: min(85vw, 26rem); gap: 1.25rem;
+    overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--pad);
+    padding: .5rem var(--pad) 1.5rem; scrollbar-width: thin; scrollbar-color: var(--color-accent) transparent;
+    cursor: grab;
+  }
+  .rev__track.is-dragging { cursor: grabbing; scroll-snap-type: none; user-select: none; }
+  .rev__card { scroll-snap-align: start; }
+  .rev__card blockquote {
+    height: 100%; display: flex; flex-direction: column; justify-content: space-between; gap: 1.5rem;
+    padding: clamp(1.5rem, 3vw, 2.25rem); border-radius: var(--radius-lg); background: var(--color-bg); box-shadow: var(--shadow-sm);
+  }
+  .rev__card p { font-size: var(--step-1); line-height: 1.45; }
+  .rev__card footer { font-weight: 700; display: flex; align-items: center; gap: .6rem; }
+  .rev__card footer::before { content: ""; width: 1.75rem; height: 1.5px; background: var(--color-accent-text); }
+</style>
+
+<script>
+  const track = document.querySelector<HTMLElement>("[data-reviews]");
+  if (track) {
+    const step = () => (track.querySelector("li")?.getBoundingClientRect().width ?? 300) + 20;
+    document.querySelectorAll<HTMLButtonElement>(".rev__btn").forEach((b) =>
+      b.addEventListener("click", () => track.scrollBy({ left: step() * Number(b.dataset.dir), behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" })),
+    );
+    let x0 = 0, s0 = 0, down = false;
+    track.addEventListener("pointerdown", (e) => { if (e.pointerType !== "mouse") return; down = true; x0 = e.clientX; s0 = track.scrollLeft; track.setPointerCapture(e.pointerId); });
+    track.addEventListener("pointermove", (e) => { if (!down) return; if (Math.abs(e.clientX - x0) > 4) track.classList.add("is-dragging"); track.scrollLeft = s0 - (e.clientX - x0); });
+    const up = () => { if (!down) return; down = false; track.classList.remove("is-dragging"); };
+    track.addEventListener("pointerup", up);
+    track.addEventListener("pointercancel", up);
+  }
+</script>

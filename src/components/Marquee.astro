@@ -1,0 +1,36 @@
+---
+// Banda en movimiento con las técnicas. La lista se duplica para que el bucle no tenga salto;
+// la copia va oculta a lectores de pantalla. Quieta con reduced-motion, pausada al pasar el ratón.
+import BrandMark from "./BrandMark.astro";
+interface Props { items: string[] }
+const { items } = Astro.props;
+---
+<div class="marquee" role="region" aria-label="Técnicas que uso">
+  <div class="marquee__track">
+    {[0, 1].map((copy) => (
+      <ul class="marquee__list" aria-hidden={copy === 1 ? "true" : undefined}>
+        {items.map((it) => (
+          <li><span>{it}</span><BrandMark class="marquee__mark" /></li>
+        ))}
+      </ul>
+    ))}
+  </div>
+</div>
+<style>
+  .marquee { overflow: hidden; border-block: 1px solid var(--color-border); background: var(--color-bg); padding-block: 1.1rem; }
+  .marquee__track { display: flex; width: max-content; }
+  .marquee__list { display: flex; flex-shrink: 0; }
+  .marquee__list li { display: flex; align-items: center; gap: 2rem; padding-right: 2rem; font-family: var(--font-display); font-size: var(--step-2); letter-spacing: -0.02em; white-space: nowrap; }
+  :global(.marquee__mark) { width: 2.2rem; color: var(--color-accent-text); }
+  @media (prefers-reduced-motion: no-preference) {
+    .marquee__track { animation: marquee 48s linear infinite; }
+    .marquee:hover .marquee__track { animation-play-state: paused; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .marquee__track { width: auto; justify-content: center; padding-inline: 1.25rem; }
+    .marquee__list[aria-hidden] { display: none; }
+    .marquee__list { flex-shrink: 1; flex-wrap: wrap; justify-content: center; row-gap: .5rem; }
+    .marquee__list li { font-size: var(--step-1); gap: 1rem; padding-right: 1rem; }
+  }
+  @keyframes marquee { to { transform: translateX(-50%); } }
+</style>

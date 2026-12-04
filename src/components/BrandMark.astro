@@ -1,0 +1,23 @@
+---
+// Icono del logo de Claudia Navarro redibujado en SVG desde el JPG original: elipse exterior
+// con una lente interior de dos arcos. Trazo en currentColor para usarlo en cualquier fondo.
+interface Props { class?: string; draw?: boolean; title?: string }
+const { class: cls = "", draw = false, title } = Astro.props;
+---
+<svg viewBox="0 0 100 60" class:list={["brand-mark", { "brand-mark--draw": draw }, cls]} fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" role={title ? "img" : undefined} aria-label={title} aria-hidden={title ? undefined : "true"}>
+  <ellipse cx="50" cy="30" rx="46" ry="27" pathLength="1" />
+  <path d="M4 30 Q50 -3 96 30" pathLength="1" />
+  <path d="M4 30 Q50 63 96 30" pathLength="1" />
+</svg>
+<style>
+  @media (prefers-reduced-motion: no-preference) {
+    .brand-mark--draw :is(ellipse, path) {
+      stroke-dasharray: 1;
+      stroke-dashoffset: 1;
+      animation: draw 1.1s var(--ease-out) forwards;
+    }
+    .brand-mark--draw path:nth-of-type(1) { animation-delay: 0.25s; }
+    .brand-mark--draw path:nth-of-type(2) { animation-delay: 0.4s; }
+  }
+  @keyframes draw { to { stroke-dashoffset: 0; } }
+</style>

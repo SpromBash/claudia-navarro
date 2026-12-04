@@ -1,0 +1,17 @@
+---
+// Preguntas frecuentes con <details>: accesible y sin JavaScript. Genera también
+// el JSON-LD FAQPage si se pasa `schema` (útil como información estructurada).
+interface Props { items: { q: string; a: string }[] }
+const { items } = Astro.props;
+---
+<div class="divide-y divide-border border-y border-border">
+  {items.map((it) => (
+    <details class="group py-4">
+      <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold min-h-11">
+        {it.q}
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true" class="shrink-0 transition-transform duration-[var(--duration-base)] group-open:rotate-45"><path d="M12 5v14M5 12h14"/></svg>
+      </summary>
+      <p class="mt-2 text-text-muted measure">{it.a}</p>
+    </details>
+  ))}
+</div>

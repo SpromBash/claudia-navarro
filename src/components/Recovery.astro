@@ -1,0 +1,92 @@
+---
+// "Tu recuperación, paso a paso": en escritorio la imagen queda fija a la izquierda y cambia con
+// el paso activo (IntersectionObserver). En móvil cada paso lleva su imagen. Sin JS se ven todos.
+import portrait from "../assets/claudia-imagen.jpg";
+import gym from "../assets/claudia-ejercicio-terapeutico.jpg";
+import RecoveryMedia, { type Media } from "./RecoveryMedia.astro";
+import { steps } from "../data/content";
+
+const media: Media[] = [
+  { kind: "img", img: portrait, pos: "50% 30%", alt: "Claudia en su consulta, delante del cartel con su logo" },
+  { kind: "techniques" },
+  { kind: "img", img: gym, pos: "40% 45%", alt: "Un paciente hace un ejercicio de fuerza con un saco en el gimnasio de la consulta mientras Claudia lo guía" },
+  { kind: "plan" },
+];
+---
+<section id="metodo" class="section bg-surface arc-top" aria-labelledby="rec-title">
+  <div class="container-page">
+    <h2 id="rec-title" class="rec__title">Tu recuperación, paso a paso.</h2>
+    <p class="rec__lead">No se trata solo de quitar el dolor hoy, sino de que no vuelva. Así trabajo con cada paciente.</p>
+
+    <div class="rec" data-recovery>
+      <div class="rec__stage" aria-hidden="true">
+        {media.map((m, i) => (
+          <div class:list={["rec__media", { "is-active": i === 0 }]} data-media={i}>
+            <RecoveryMedia media={m} sizes="(min-width: 900px) 420px, 100vw" />
+          </div>
+        ))}
+      </div>
+
+      <ol class="rec__steps">
+        {steps.map((s, i) => (
+          <li class:list={["rec__step", { "is-active": i === 0 }]} data-step={i}>
+            <span class="rec__num" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
+            <h3>{s.title}</h3>
+            <p>{s.text}</p>
+            <div class="rec__inline">
+              <RecoveryMedia media={media[i]} sizes="90vw" />
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </div>
+</section>
+
+<style>
+  .rec__title { max-width: 18ch; }
+  .rec__lead { margin-top: 1rem; max-width: 50ch; font-size: var(--step-1); color: var(--color-text-muted); }
+  .rec { margin-top: clamp(2.5rem, 5vw, 4rem); display: grid; gap: 3rem; }
+  .rec__stage { display: none; }
+  .rec__steps { display: grid; gap: 3.5rem; }
+  .rec__num { font-family: var(--font-display); font-size: var(--step-1); color: var(--color-accent-text); font-variant-numeric: tabular-nums; }
+  .rec__step h3 { margin-top: .4rem; font-size: clamp(1.75rem, 3.4vw, 2.6rem); letter-spacing: -0.03em; }
+  .rec__step p { margin-top: .9rem; max-width: 44ch; font-size: var(--step-1); line-height: 1.5; color: var(--color-text-muted); }
+  .rec__inline { margin-top: 1.5rem; aspect-ratio: 4 / 3; border-radius: var(--radius-lg); overflow: hidden; background: var(--color-surface-2); }
+  .rec__inline:has(:global(.rm__card)) { aspect-ratio: auto; }
+  .rec__stage :global(.rm__card) { padding-top: clamp(5rem, 24%, 8rem); }
+
+
+  @media (min-width: 900px) {
+    .rec { grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: clamp(3rem, 6vw, 6rem); align-items: start; }
+    .rec__stage {
+      display: block; position: sticky; top: 7rem; aspect-ratio: 4 / 5;
+      border-radius: 999px 999px var(--radius-lg) var(--radius-lg); overflow: hidden;
+      background: var(--color-surface-2); box-shadow: var(--shadow-lg);
+    }
+    .rec__media { position: absolute; inset: 0; opacity: 0; transform: scale(1.04); transition: opacity .6s var(--ease-out), transform 1.2s var(--ease-out); }
+    .rec__media.is-active { opacity: 1; transform: none; }
+    .rec__inline { display: none; }
+    .rec__steps { gap: 0; }
+    .rec__step { min-height: 62vh; display: flex; flex-direction: column; justify-content: center; opacity: .38; transition: opacity .5s var(--ease-out); }
+    .rec__step.is-active { opacity: 1; }
+    :global(html:not(.js)) .rec__step { opacity: 1; }
+  }
+</style>
+
+<script>
+  const root = document.querySelector<HTMLElement>("[data-recovery]");
+  if (root && "IntersectionObserver" in window) {
+    const steps = [...root.querySelectorAll<HTMLElement>("[data-step]")];
+    const media = [...root.querySelectorAll<HTMLElement>("[data-media]")];
+    const io = new IntersectionObserver((entries) => {
+      for (const e of entries) {
+        if (!e.isIntersecting) continue;
+        const i = Number((e.target as HTMLElement).dataset.step);
+        steps.forEach((s, j) => s.classList.toggle("is-active", j === i));
+        media.forEach((m, j) => m.classList.toggle("is-active", j === i));
+      }
+    }, { rootMargin: "-45% 0px -45% 0px" });
+    steps.forEach((s) => io.observe(s));
+  }
+</script>
