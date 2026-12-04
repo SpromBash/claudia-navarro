@@ -7,7 +7,15 @@ import { site } from "../site";
   {site.thirdParty.cookieBanner ? (
     <p>[POR COMPLETAR: lista de cookies, finalidad, proveedor y duración]</p>
   ) : (
-    <p>No. Esta web no instala cookies propias ni de terceros con fines analíticos o publicitarios. Las tipografías se sirven desde el propio dominio y el mapa solo se carga si lo pides.</p>
+    <p>Esta web no instala cookies propias. Las tipografías se sirven desde el propio dominio.</p>
+  )}
+  {site.thirdParty.map === "google" ? (
+    <>
+      <h2>Mapa de Google Maps</h2>
+      <p>La web muestra un mapa de Google Maps incrustado para indicar cómo llegar. Al llegar a él, tu navegador se conecta con Google, que puede instalar sus propias cookies. Google es responsable de ellas: consulta su política en <a href="https://policies.google.com/technologies/cookies?hl=es" target="_blank" rel="noopener noreferrer">policies.google.com</a>. Puedes evitarlo bloqueando las cookies de terceros en tu navegador.</p>
+    </>
+  ) : (
+    <p>El mapa solo se carga si lo pides.</p>
   )}
   {site.themeToggle && (
     <>

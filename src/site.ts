@@ -37,7 +37,7 @@ export const site: SiteConfig = {
   closedNote: "Sábados con cita previa. Los domicilios se organizan por la mañana.", // EJEMPLO
   social: [{ label: "Instagram", url: "https://www.instagram.com/" }], // EJEMPLO: perfil real
   priceRange: "45–55 €", // EJEMPLO
-  thirdParty: { map: "osm-click", analytics: "none" },
+  thirdParty: { map: "google", analytics: "none" },
   nav: [
     { label: "Especialidades", href: "#especialidades" },
     { label: "¿Dónde te duele?", href: "#donde-duele" },

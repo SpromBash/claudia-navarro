@@ -45,7 +45,7 @@ export interface SiteConfig {
   /** Servicios de terceros que ponen cookies o envían datos (mapa, analítica…). */
   thirdParty: {
     forms?: "web3forms";
-    map?: "osm-click";          // mapa que solo se carga tras pulsar
+    map?: "osm-click" | "google";          // mapa que solo se carga tras pulsar
     analytics?: "none" | "goatcounter" | "cloudflare";
     /** true solo si algún servicio pone cookies no técnicas → muestra el banner (Guía AEPD 2023) */
     cookieBanner?: boolean;

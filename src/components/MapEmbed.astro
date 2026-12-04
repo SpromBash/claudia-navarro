@@ -8,10 +8,17 @@ const q = encodeURIComponent(`${site.name}, ${formatAddress()}`);
 const gmaps = `https://www.google.com/maps/search/?api=1&query=${q}`;
 const g = site.geo;
 const bbox = g ? [g.lng - 0.004, g.lat - 0.0025, g.lng + 0.004, g.lat + 0.0025].join(",") : "";
+const google = site.thirdParty.map === "google";
+const gEmbed = g ? `https://maps.google.com/maps?q=${g.lat},${g.lng}&z=16&hl=es&output=embed` : "";
 const osmEmbed = g ? `https://www.openstreetmap.org/export/embed.html?bbox=${bbox}&layer=mapnik&marker=${g.lat},${g.lng}` : "";
 ---
 <div class="overflow-hidden rounded-lg border border-border bg-surface-2">
-  {g && (
+  {g && google && (
+    <div class="map-frame relative aspect-[4/3] md:aspect-[16/10]">
+      <iframe src={gEmbed} title={`Mapa: ${site.name}`} loading="lazy" referrerpolicy="no-referrer-when-downgrade" class="absolute inset-0 h-full w-full border-0"></iframe>
+    </div>
+  )}
+  {g && !google && (
     <div class="relative grid aspect-[4/3] md:aspect-[16/10]" data-map={osmEmbed}>
       <div class="grid place-items-center p-6 text-center">
         <div>

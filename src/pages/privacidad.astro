@@ -28,6 +28,7 @@ const t = site.thirdParty;
   <ul>
     {t.forms === "web3forms" && <li>Web3Forms (envío del formulario por correo). [POR VERIFICAR ubicación y garantías]</li>}
     <li>Proveedor de alojamiento web, que solo trata los datos técnicos imprescindibles para servir las páginas.</li>
+    {t.map === "google" && <li>Google Maps (Google Ireland Ltd.), para mostrar el mapa de cómo llegar. Al ver el mapa, tu navegador se conecta con Google.</li>}
     {t.map === "osm-click" && <li>OpenStreetMap, solo si pulsas «Cargar mapa».</li>}
   </ul>
 
