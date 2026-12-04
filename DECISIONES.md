@@ -36,3 +36,13 @@
 
 ## Calidad
 - 2026-12-04 · `check-site`: 0 problemas · Lighthouse 100/100/100/100 (móvil y escritorio) · `impeccable detect`: sin hallazgos.
+
+## Mejoras pendientes
+- **Opiniones con estrellas (2026-12-04, en espera).** Claudia no tiene ficha de Google Business Profile. Cuando la cree:
+  1. Botón "Déjame tu opinión en Google" con el enlace directo `https://search.google.com/local/writereview?placeid=<PLACE_ID>`.
+  2. En "Lo que dicen mis pacientes": nota media y total de Google + 5–6 opiniones reales elegidas, con permiso y sin promesas de curación (publicidad sanitaria), con enlace a todas.
+  3. Sustituir los `EJEMPLO` de `reviews` en `src/data/content.ts` y poner `reviewsVerified = true`.
+  4. Actualizarlas a mano de vez en cuando.
+  - Descartado: formulario propio (web estática sin servidor, spam, las opiniones pueden contener datos de salud) y widgets tipo Elfsight/Trustindex (scripts y cookies de terceros, bajan Lighthouse, marca en el plan gratis).
+  - Mientras tanto la sección se oculta sola fuera de la demo (`site.fictitious || reviewsVerified`).
+  - Argumento para Claudia: la ficha es gratis y es lo que la hace salir en Google Maps y en "fisioterapeuta La Laguna", aunque no fuera por las opiniones.
