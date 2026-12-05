@@ -12,8 +12,8 @@ const year = new Date().getFullYear();
       {site.email && <p class="mt-1"><a href={`mailto:${site.email}`}>{site.email}</a></p>}
     </div>
     <div class="text-text-muted">
-      {clinic.collegiate && <p>{clinic.collegiate}</p>}
-      {clinic.healthRegistry && <p class="mt-1">{clinic.healthRegistry}</p>}
+      <p>{clinic.collegiate}</p>
+      <p class="mt-1">{clinic.healthRegistry}</p>
     </div>
     <slot />
     <nav aria-label="Legal" class="md:col-start-3">

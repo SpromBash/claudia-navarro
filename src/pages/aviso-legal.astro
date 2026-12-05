@@ -14,8 +14,8 @@ import { formatAddress, absolute } from "../lib/helpers";
     {site.email && <li><strong>Correo electrónico:</strong> {site.email}</li>}
     {site.phone && <li><strong>Teléfono:</strong> {site.phone}</li>}
     {site.legal.registry && <li><strong>Datos registrales:</strong> {site.legal.registry}</li>}
-    <li><strong>Profesión regulada:</strong> fisioterapeuta{clinic.collegiate && `, ${clinic.collegiate}`}. Título oficial de Graduada en Fisioterapia expedido en España.</li>
-    {clinic.healthRegistry && <li><strong>Autorización sanitaria:</strong> {clinic.healthRegistry} (Servicio Canario de la Salud).</li>}
+    <li><strong>Profesión regulada:</strong> fisioterapeuta, {clinic.collegiate}. Título oficial de Graduada en Fisioterapia expedido en España.</li>
+    <li><strong>Autorización sanitaria:</strong> {clinic.healthRegistry} (Servicio Canario de la Salud).</li>
     <li><strong>Sitio web:</strong> {absolute("/")}</li>
   </ul>
   <h2>Objeto</h2>
