@@ -1,14 +1,40 @@
 ---
-// Barra de acción fija abajo en móvil (oculta en escritorio). Para sectores donde
-// la conversión es inmediata: restaurante, alimentación, alquiler.
+// Barra de acción fija abajo en móvil (oculta en escritorio). Solo aparece cuando no hay
+// otros botones de contacto a la vista: se esconde mientras se ven los de la portada y al
+// llegar a Contacto y al pie, para no repetir WhatsApp/Llamar dos veces en pantalla.
 import Button from "./Button.astro";
 interface Props { primary: { label: string; href: string; external?: boolean }; secondary?: { label: string; href: string } }
 const { primary, secondary } = Astro.props;
 ---
-<div class="h-20 md:hidden" aria-hidden="true"></div>
-<div class="fixed inset-x-0 bottom-0 z-30 border-t border-border bg-bg/95 p-3 backdrop-blur md:hidden">
+<div class="sticky-cta fixed inset-x-0 bottom-0 z-30 border-t border-border bg-bg/95 p-3 backdrop-blur md:hidden" data-sticky-cta>
   <div class:list={["grid gap-3", secondary ? "grid-cols-2" : "grid-cols-1"]}>
     {secondary && <Button href={secondary.href} variant="secondary">{secondary.label}</Button>}
     <Button href={primary.href} external={primary.external}>{primary.label}</Button>
   </div>
 </div>
+
+<style>
+  .sticky-cta { transition: transform var(--duration-base) var(--ease-out), visibility var(--duration-base); }
+  /* Sin JavaScript se queda siempre visible; con JavaScript, oculta hasta que haga falta. */
+  :global(html.js) .sticky-cta:not(.is-on) { transform: translateY(110%); visibility: hidden; }
+  @media (prefers-reduced-motion: reduce) { .sticky-cta { transition: none; } }
+</style>
+
+<script>
+  const bar = document.querySelector<HTMLElement>("[data-sticky-cta]");
+  const hero = document.querySelector(".hero__actions");
+  const watch = [hero, document.querySelector("#contacto"), document.querySelector("footer")].filter(Boolean) as Element[];
+  if (bar && "IntersectionObserver" in window && watch.length) {
+    const visible = new Set<Element>();
+    const update = () => {
+      // Visible solo si ya se pasó la portada y no hay otros botones de contacto en pantalla.
+      const pastHero = !hero || hero.getBoundingClientRect().bottom < 0;
+      bar.classList.toggle("is-on", pastHero && visible.size === 0);
+    };
+    const io = new IntersectionObserver((entries) => {
+      for (const e of entries) e.isIntersecting ? visible.add(e.target) : visible.delete(e.target);
+      update();
+    });
+    watch.forEach((el) => io.observe(el));
+  } else bar?.classList.add("is-on");
+</script>
