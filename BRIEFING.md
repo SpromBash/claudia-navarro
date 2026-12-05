@@ -8,7 +8,7 @@
 - Titular: Claudia Navarro `EJEMPLO: apellidos completos`.
 - NIF: `EJEMPLO: 00000000T`.
 - Dirección: **C/ Nava y Grimón, 14, 38201 San Cristóbal de La Laguna, Santa Cruz de Tenerife**. `EJEMPLO: verificar el CP y si hay piso o local.`
-- Teléfono y WhatsApp: `EJEMPLO: +34 600 000 000` · Correo: `EJEMPLO: hola@claudianavarrofisio.es`.
+- Teléfono y WhatsApp: **+34 639 44 76 20** · Correo: **claudianavarropestano@gmail.com** (reales, 2026-12-05).
 - Horario: `EJEMPLO: L–V 9:00–14:00 y 16:00–20:30 · S con cita · domicilios por la mañana`.
 - Redes: Instagram (publica reels en la consulta) `EJEMPLO: @claudianavarro.fisio`.
 - Nº de colegiada: `EJEMPLO: Col. nº 0000 · Colegio Oficial de Fisioterapeutas de Canarias`.

@@ -25,10 +25,10 @@ export const site: SiteConfig = {
     country: "ES",
   },
   geo: { lat: 28.4900934, lng: -16.3130922 }, // centro de la calle (Nominatim/OSM); afinar con el portal 14
-  phone: "+34 600 000 000", // EJEMPLO
-  whatsapp: "34600000000", // EJEMPLO
+  phone: "+34 639 44 76 20",
+  whatsapp: "34639447620",
   whatsappText: "Hola Claudia, me gustaría pedir cita",
-  email: "hola@claudianavarrofisio.es", // EJEMPLO
+  email: "claudianavarropestano@gmail.com",
   hours: [
     // EJEMPLO
     { days: ["Mo", "Tu", "We", "Th", "Fr"], opens: "09:00", closes: "14:00" },
@@ -45,7 +45,7 @@ export const site: SiteConfig = {
     { label: "Sobre mí", href: "#sobre-mi" },
     { label: "Contacto", href: "#contacto" },
   ],
-  cta: { label: "Pedir cita", href: "https://wa.me/34600000000?text=Hola%20Claudia%2C%20me%20gustar%C3%ADa%20pedir%20cita" },
+  cta: { label: "Pedir cita", href: "https://wa.me/34639447620?text=Hola%20Claudia%2C%20me%20gustar%C3%ADa%20pedir%20cita" },
 };
 
 /** Datos propios del sector (no forman parte del modelo común de webforge). */
