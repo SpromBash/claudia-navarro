@@ -50,8 +50,8 @@ export const site: SiteConfig = {
 
 /** Datos propios del sector (no forman parte del modelo común de webforge). */
 export const clinic = {
-  collegiate: "Col. nº 0000 · Colegio Oficial de Fisioterapeutas de Canarias", // EJEMPLO
-  healthRegistry: "Centro sanitario inscrito con el nº NRS 0000", // EJEMPLO
+  collegiate: "", // PENDIENTE (dato real de Claudia): "Col. nº XXXX · Colegio Oficial de Fisioterapeutas de Canarias". Vacío = no se muestra
+  healthRegistry: "", // PENDIENTE (dato real de Claudia): "Centro sanitario inscrito con el nº NRS XXXX". Vacío = no se muestra
   yearsExperience: 10, // EJEMPLO
   homeArea: ["San Cristóbal de La Laguna", "Santa Cruz de Tenerife", "Tegueste", "El Rosario"], // EJEMPLO
 };
