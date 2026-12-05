@@ -1,11 +1,15 @@
 ---
 // Cabecera fija. En móvil se ve solo el nombre y el botón principal; la navegación
-// va en un <details> (funciona sin JavaScript y con teclado).
+// va en un <details> (funciona sin JavaScript y con teclado). En móvil y tablet el menú
+// se abre a pantalla completa y se cierra al elegir una opción, al tocar fuera o con Escape.
 import { site } from "../site";
 import { url } from "../lib/helpers";
 import Button from "./Button.astro";
 import ThemeToggle from "./ThemeToggle.astro";
 import BrandMark from "./BrandMark.astro";
+
+const weekdays = site.hours.every((h) => h.days.join() === "Mo,Tu,We,Th,Fr");
+const hoursText = `${weekdays ? "Lunes a viernes · " : ""}${site.hours.map((h) => `${h.opens}–${h.closes}`).join(" y ")}`;
 ---
 <header class="sticky top-0 z-40 border-b border-border bg-bg/90 backdrop-blur supports-[backdrop-filter]:bg-bg/75">
   <div class="container-page flex h-[4.5rem] items-center justify-between gap-4">
@@ -25,17 +29,74 @@ import BrandMark from "./BrandMark.astro";
       {site.themeToggle && <ThemeToggle />}
       <Button href={site.cta.href} size="sm" external class="max-sm:hidden whitespace-nowrap">{site.cta.label}</Button>
       {site.nav.length > 0 && (
-        <details class="relative xl:hidden">
-          <summary class="list-none cursor-pointer grid place-items-center size-11 rounded-md border border-border" aria-label="Abrir menú">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        <details class="mnav xl:hidden" data-mnav>
+          <summary class="mnav__btn list-none cursor-pointer grid place-items-center size-11 rounded-md border border-border" aria-label="Menú">
+            <svg class="mnav__open" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
+            <svg class="mnav__close" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
           </summary>
-          <ul class="absolute right-0 mt-2 w-56 rounded-md border border-border bg-surface p-2 shadow-lg">
-            {site.nav.map((item) => (
-              <li><a href={url(item.href)} class="block rounded-sm px-3 py-3 no-underline hover:bg-surface-2">{item.label}</a></li>
-            ))}
-          </ul>
+          <nav class="mnav__panel" aria-label="Principal (móvil)">
+            <BrandMark class="mnav__mark text-accent" />
+            <ol class="mnav__list">
+              {site.nav.map((item, i) => (
+                <li style={`--i:${i}`}><a href={url(item.href)}><span class="mnav__num" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>{item.label}</a></li>
+              ))}
+            </ol>
+            <div class="mnav__foot">
+              <Button href={site.cta.href} external class="w-full">{site.cta.label} por WhatsApp</Button>
+              <p class="mnav__info">
+                <strong>{site.address.street}</strong> · La Laguna<br />
+                {hoursText}<br />
+                <a href={`tel:${site.phone.replace(/\s/g, "")}`}>{site.phone}</a>
+              </p>
+            </div>
+          </nav>
         </details>
       )}
     </div>
   </div>
 </header>
+
+<style>
+  /* Menú móvil: panel a pantalla completa con la voz de la marca (crema, coral y la elipse del logo). */
+  .mnav__close { display: none; }
+  .mnav[open] .mnav__open { display: none; }
+  .mnav[open] .mnav__close { display: block; }
+  .mnav[open] .mnav__btn { border-color: var(--color-accent); color: var(--color-accent-text); }
+  .mnav__panel {
+    position: fixed; inset-inline: 0; top: 4.5rem; height: calc(100dvh - 4.5rem); overflow: hidden auto;
+    display: flex; flex-direction: column; background: var(--color-bg);
+    padding: 1.25rem clamp(1.25rem, 5vw, 2rem) 2rem; animation: mnav-in var(--duration-base) var(--ease-out);
+  }
+  .mnav__panel::before { content: ""; position: absolute; inset-inline: 0; top: 0; height: 3px; background: var(--color-accent); }
+  /* La elipse del logo, grande y tenue, como marca de agua. */
+  .mnav__panel :global(.mnav__mark) { position: absolute; right: -18%; bottom: 14%; width: 85%; max-width: 26rem; opacity: .12; pointer-events: none; }
+  .mnav__list { position: relative; margin: 0; padding: 0; list-style: none; }
+  .mnav__list li { border-bottom: 1px solid var(--color-border); animation: mnav-item .35s var(--ease-out) both; animation-delay: calc(var(--i) * 45ms + 60ms); }
+  .mnav__list a {
+    display: flex; align-items: baseline; gap: 1rem; min-height: 44px; padding-block: 1rem; text-decoration: none; color: var(--color-text);
+    font-family: var(--font-display); font-weight: var(--weight-display); letter-spacing: var(--tracking-display); font-size: var(--step-2); line-height: 1.1;
+    transition: color var(--duration-base), padding var(--duration-base) var(--ease-out);
+  }
+  .mnav__list a:hover, .mnav__list a:focus-visible, .mnav__list a:active { color: var(--color-accent-text); padding-left: .35rem; }
+  .mnav__num { font-family: var(--font-body); font-size: var(--step--1); font-weight: 600; color: var(--color-accent-text); min-width: 1.6rem; }
+  .mnav__foot { position: relative; margin-top: auto; padding-top: 2rem; display: grid; gap: 1.25rem; animation: mnav-item .35s var(--ease-out) both; animation-delay: 300ms; }
+  .mnav__info { margin: 0; font-size: var(--step--1); color: var(--color-text-muted); line-height: 1.6; }
+  .mnav__info strong, .mnav__info a { color: var(--color-text); }
+  :global(html.mnav-open) { overflow: hidden; }
+  @keyframes mnav-in { from { opacity: 0; transform: translateY(-8px); } }
+  @keyframes mnav-item { from { opacity: 0; transform: translateX(-10px); } }
+  @media (prefers-reduced-motion: reduce) { .mnav__panel, .mnav__list li, .mnav__foot { animation: none; } }
+</style>
+
+<script>
+  // Menú móvil: se cierra al elegir una opción, al tocar fuera o con Escape, y bloquea el scroll de fondo.
+  const mnav = document.querySelector<HTMLDetailsElement>("[data-mnav]");
+  if (mnav) {
+    const close = () => (mnav.open = false);
+    mnav.addEventListener("toggle", () => document.documentElement.classList.toggle("mnav-open", mnav.open));
+    mnav.querySelectorAll("a").forEach((a) => a.addEventListener("click", close));
+    document.addEventListener("click", (e) => { if (mnav.open && !mnav.contains(e.target as Node)) close(); });
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape" && mnav.open) { close(); mnav.querySelector("summary")?.focus(); } });
+    matchMedia("(min-width: 1280px)").addEventListener("change", (m) => { if (m.matches) close(); });
+  }
+</script>

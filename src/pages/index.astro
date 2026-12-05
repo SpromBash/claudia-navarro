@@ -42,7 +42,7 @@ const jsonLd = [
   <Recovery />
   <Modalities />
   <About />
-  {(site.fictitious || reviewsVerified) && <Reviews />}
+  {reviewsVerified && <Reviews />}{/* opiniones ocultas hasta tener las reales (ver content.ts) */}
 
   <section id="preguntas" class="section" aria-labelledby="faq-title">
     <div class="container-page faq">

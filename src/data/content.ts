@@ -88,7 +88,7 @@ export const modalities = {
 };
 
 /** true cuando las opiniones sean reales y Claudia tenga permiso de los pacientes. Mientras sea false,
- *  la sección solo se muestra en la demo (site.fictitious) y desaparece al publicar. */
+ *  la sección queda oculta hasta poner reviewsVerified = true con opiniones reales. */
 export const reviewsVerified = false;
 
 export const reviews = [
