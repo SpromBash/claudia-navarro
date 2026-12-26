@@ -26,6 +26,7 @@
 | 2026-12-04 | Aparición progresiva en ~50 bloques con cascada | Pedido por Tecén: que la página no parezca un folio largo |
 | 2026-12-04 | Coordenadas = centro de la calle (Nominatim/OSM), CP 38201 | Afinar con el portal 14 |
 | 2026-12-04 | Icono del logo redibujado en SVG | El JPG mide 150 px; pedir a Claudia el logo vectorial |
+| 2026-12-26 | Fotos de la consulta en «En mi consulta» (dos sillas) y en el paso 1 del método (láminas de anatomía) | Sustituyen el óvalo con la dirección y el retrato que se repetía en «Sobre mí». Recortadas para que no se vean papeles ni objetos personales; sin metadatos. Los originales no se suben |
 
 ## Datos de ejemplo pendientes (buscar `EJEMPLO` en `src/`)
 - `src/site.ts`: dominio, titular completo, NIF, teléfono/WhatsApp, correo, horario, nota de sábados, Instagram, rango de precios, nº de colegiada, nº de registro sanitario, años de experiencia, municipios del domicilio.

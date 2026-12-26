@@ -1,5 +1,7 @@
 ---
 // Selector Consulta / Domicilio con el patrón de pestañas (WAI-ARIA Tabs). Sin JS se ven los dos paneles.
+import { Image } from "astro:assets";
+import room from "../assets/consulta-sala.jpg";
 import Button from "./Button.astro";
 import BrandMark from "./BrandMark.astro";
 import { modalities } from "../data/content";
@@ -37,11 +39,8 @@ const tabs = [
 
         <figure class="mod__visual">
           {t.id === "consulta" ? (
-            <div class="mod__place">
-              <BrandMark class="mod__place-mark" />
-              <p class="mod__place-street">{site.address.street}</p>
-              <p class="mod__place-town">{site.address.locality}</p>
-              <p class="mod__place-note">Consulta con gimnasio funcional propio</p>
+            <div class="mod__photo">
+              <Image src={room} alt="Dos sillas blancas y una mesa redonda de madera con caramelos y la tarjeta de Claudia Navarro, en la consulta" widths={[420, 640, 840]} sizes="(min-width: 900px) 384px, 90vw" class="mod__img" />
             </div>
           ) : (
             <svg viewBox="0 0 400 300" class="mod__map" role="img" aria-labelledby={`map-${t.id}`}>
@@ -60,7 +59,7 @@ const tabs = [
               </g>
             </svg>
           )}
-          <figcaption>{t.id === "consulta" ? "Te espero en el centro de La Laguna." : "Zona orientativa: si vives cerca, escríbeme y lo vemos."}</figcaption>
+          <figcaption>{t.id === "consulta" ? <><span class="mod__street">{site.address.street}</span>Te espero en el centro de La Laguna.</> : "Zona orientativa: si vives cerca, escríbeme y lo vemos."}</figcaption>
         </figure>
       </div>
     ))}
@@ -100,20 +99,14 @@ const tabs = [
 
   .mod__visual { display: grid; gap: .75rem; min-width: 0; }
   .mod__visual figcaption { font-size: var(--step--1); color: var(--color-text-muted); text-align: center; }
-  .mod__place {
-    width: 100%; max-width: 30rem; margin-inline: auto; aspect-ratio: 4 / 3; border-radius: 50%; display: grid; overflow: hidden; place-content: center; text-align: center; gap: .2rem;
-    background: var(--color-surface); border: 1px solid var(--color-border);
-  }
-  :global(.mod__place-mark) { width: 4.5rem; margin: 0 auto .75rem; color: var(--color-accent-text); }
-  .mod__place-street { font-family: var(--font-display); font-size: var(--step-2); letter-spacing: -0.02em; }
-  .mod__place-town { color: var(--color-text-muted); }
-  .mod__place-note { margin-top: .5rem; font-size: var(--step--1); }
-  @media (max-width: 520px) { .mod__place { aspect-ratio: 1; padding-inline: 1.5rem; } .mod__tab { padding: 0 1rem; } }
+  /* Foto en arco de medio punto, como las del método. */
+  .mod__photo { width: 100%; max-width: 24rem; margin-inline: auto; aspect-ratio: 4 / 5; overflow: hidden; border-radius: 999px 999px var(--radius-lg) var(--radius-lg); background: var(--color-surface-2); box-shadow: var(--shadow-lg); }
+  .mod__img { width: 100%; height: 100%; object-fit: cover; }
+  .mod__street { display: block; font-family: var(--font-display); font-size: var(--step-1); letter-spacing: -0.02em; color: var(--color-text); }
+  @media (max-width: 520px) { .mod__tab { padding: 0 1rem; } }
   @media (max-width: 400px) {
     .mod__tabs { display: grid; width: 100%; }
     .mod__tab { padding: 0 .5rem; font-size: var(--step--1); }
-    /* El círculo no deja sitio al texto: pasa a tarjeta redondeada. */
-    .mod__place { aspect-ratio: auto; border-radius: var(--radius-lg); padding: 2rem 1.25rem; }
   }
   .mod__map { width: 100%; height: auto; color: var(--color-accent); }
   .mod__rings ellipse { stroke-width: 1.5; }

@@ -3,14 +3,14 @@
 // y una línea los une (el dolor baja de paso en paso) hasta quedarse plana al final. En móvil la
 // línea baja en vertical por la izquierda. La línea se calcula en JS a partir de las lentes y se
 // dibuja con el scroll donde hay CSS scroll-driven; sin JS se ven los pasos sin línea.
-import portrait from "../assets/claudia-imagen.jpg";
+import prints from "../assets/consulta-laminas.jpg";
 import gym from "../assets/claudia-ejercicio-terapeutico.jpg";
 import RecoveryMedia, { type Media } from "./RecoveryMedia.astro";
 import BrandMark from "./BrandMark.astro";
 import { steps } from "../data/content";
 
 const media: Media[] = [
-  { kind: "img", img: portrait, pos: "50% 30%", alt: "Claudia en su consulta, delante del cartel con su logo" },
+  { kind: "img", img: prints, pos: "50% 50%", alt: "Rincón de la consulta con dos láminas de anatomía, una del cuello y otra de la pierna, junto a una lámpara encendida" },
   { kind: "techniques" },
   { kind: "img", img: gym, pos: "40% 45%", alt: "Un paciente hace un ejercicio de fuerza con un saco en el gimnasio de la consulta mientras Claudia lo guía" },
   { kind: "plan" },
